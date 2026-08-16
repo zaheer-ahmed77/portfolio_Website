@@ -1,22 +1,38 @@
 "use client";
+
 interface Achievement {
   id: number;
   name: string;
   place: string;
 }
+
 interface Props {
   achievement: Achievement;
   isActive: boolean;
   setCurrentId: (id: number) => void;
 }
-export default function AchivementName({ achievement, isActive, setCurrentId }: Props) {
+
+/**
+ * AchivementName — legacy component, kept for backward compatibility.
+ * The primary display is now in the Achievements.tsx timeline.
+ */
+export default function AchivementName({
+  achievement,
+  isActive,
+  setCurrentId,
+}: Props) {
   return (
-    <div
+    <button
       onClick={() => setCurrentId(achievement.id)}
-      className={`p-3 cursor-pointer border-l-4 border-[#0f172a] dark:border-white ${isActive ? "bg-white dark:bg-[#0f172a] dark:text-white" : "hover:bg-white dark:hover:bg-[#0f172a] active:bg-white"}`}
+      className={`w-full text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
+        isActive
+          ? "bg-indigo-500/10 border-indigo-500/30 text-[#F8FAFC]"
+          : "bg-transparent border-white/6 text-[#94A3B8] hover:bg-white/3 hover:border-white/12"
+      }`}
+      aria-pressed={isActive}
     >
-      <h3 className="text-lg font-bold">{achievement.name}</h3>
-      <p className="text-sm font-normal">{achievement.place}</p>
-    </div>
+      <p className="text-sm font-semibold leading-snug">{achievement.name}</p>
+      <p className="mt-0.5 text-xs text-[#64748B]">{achievement.place}</p>
+    </button>
   );
 }

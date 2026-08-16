@@ -1,65 +1,157 @@
 "use client";
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import Icon from "../ui/Icon";
 import User from "@/data/user.json";
 
+const NAV_SECTIONS = [
+  { name: "home", href: "#home" },
+  { name: "about", href: "#about" },
+  { name: "skills", href: "#skills" },
+  { name: "projects", href: "#projects" },
+  { name: "achievements", href: "#achievements" },
+  { name: "contact", href: "#contact" },
+];
+
 export default function Header() {
-  const [menuStatus, setmenuStatus] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const openMenu = () => {
-    setmenuStatus(true);
-    document.body.classList.add("overflow-hidden");
-  };
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  const closeMenu = () => {
-    setmenuStatus(false);
-    document.body.classList.remove("overflow-hidden");
-  };
-
-  const sections = [
-    { name: "home", icon: "lucide:home" },
-    { name: "about", icon: "lucide:user" },
-    { name: "skills", icon: "lucide:code" },
-    { name: "projects", icon: "lucide:briefcase" },
-    { name: "achievements", icon: "lucide:award" },
-    { name: "contact", icon: "lucide:mail" },
-  ];
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="flex justify-between items-center mb-8">
-      <div className="flex items-center space-x-2 dark:text-white">
-        <Icon icon="lucide:cpu" className="w-8 h-8 text-blue-500 dark:text-blue-400 select-none" />
-        <h1 className="font-bold text-gray-900 dark:text-white text-xl">{User.name}</h1>
-      </div>
-
-      <div className="*:cursor-pointer items-center space-x-8 pr-4 font-medium hidden md:flex">
-        {sections.map((section, index) => (
-          <a key={index} href={`#${section.name}`} className="relative group flex items-center gap-2 text-gray-800 dark:text-gray-200 hover:text-violet-600 dark:hover:text-violet-400 capitalize transition-colors duration-300">
-            <Icon icon={section.icon} className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
-            <span>{section.name}</span>
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-violet-600 group-hover:w-full transition-all duration-300"></span>
-          </a>
-        ))}
-      </div>
-      <button aria-label="Open menu" onClick={() => openMenu()} className="md:hidden text-gray-900 dark:text-white">
-        <Icon icon="charm:menu-hamburger" className="h-6 w-6" />
-      </button>
-
-      <div
-        id="menu"
-        className={`fixed inset-0 text-[#0f172a] bg-[#f8f8f8] dark:bg-[#0f172a] dark:text-white flex-col items-center justify-center space-y-6 text-xl z-50 ${menuStatus ? "flex" : "hidden"}`}
+    <>
+      {/* ── Fixed navigation bar ── */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+          scrolled ? "glass-nav py-3" : "bg-transparent py-5"
+        }`}
       >
-        <button onClick={() => closeMenu()} aria-label="Close menu" id="close-btn" className="absolute top-6 right-5">
-          <Icon icon="charm:cross" className="w-8 h-8" />
-        </button>
-        {sections.map((item, index) => (
-          <a key={index} href={`#${item.name}`} onClick={closeMenu} className="group relative flex items-center gap-3 font-medium capitalize text-gray-800 dark:text-gray-200 hover:text-violet-600 dark:hover:text-violet-400 transition-colors duration-300">
-            <Icon icon={item.icon} className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
-            <span>{item.name}</span>
-            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-violet-600 group-hover:w-full transition-all duration-300"></span>
+        <nav
+          className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between"
+          aria-label="Main navigation"
+        >
+          {/* Logo / Brand */}
+          <a
+            href="#home"
+            className="flex items-center gap-2.5 group focus-visible:outline-none"
+            aria-label="Zaheer Ahmed — go to top"
+          >
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center font-bold text-xs text-white font-display tracking-tight shadow-lg shadow-violet-600/25 group-hover:shadow-violet-600/40 transition-shadow duration-300 select-none">
+              ZA
+            </div>
+            <span className="hidden sm:block text-sm font-semibold text-[#1e1b4b] dark:text-[#f1f5f9] tracking-tight">
+              {User.name}
+            </span>
           </a>
-        ))}
-      </div>
-    </header>
+
+          {/* Desktop links */}
+          <div className="hidden md:flex items-center gap-7" role="list">
+            {NAV_SECTIONS.map((section) => (
+              <a
+                key={section.name}
+                href={section.href}
+                className="nav-link capitalize"
+                role="listitem"
+              >
+                {section.name}
+              </a>
+            ))}
+          </div>
+
+          {/* Mobile hamburger */}
+          <button
+            aria-label={menuOpen ? "Close menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="md:hidden w-9 h-9 flex items-center justify-center text-[#94A3B8] dark:text-[#94A3B8] text-[#475569] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors rounded-lg"
+          >
+            <Icon
+              icon={menuOpen ? "charm:cross" : "charm:menu-hamburger"}
+              className="w-5 h-5"
+            />
+          </button>
+        </nav>
+      </header>
+
+      {/* ── Mobile full-screen overlay ── */}
+      {menuOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-0 z-40 md:hidden animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
+          {/* Backdrop */}
+          <div className="absolute inset-0 bg-[#050810]/97 dark:bg-[#050810]/97 bg-[#FAFAFA]/97 backdrop-blur-xl" />
+
+          {/* Menu content */}
+          <div className="relative h-full flex flex-col items-center justify-center gap-6 px-8">
+            {NAV_SECTIONS.map((section, i) => (
+              <a
+                key={section.name}
+                href={section.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-2xl font-semibold capitalize text-[#94A3B8] dark:text-[#94A3B8] text-[#475569] hover:text-[#6366F1] dark:hover:text-[#818CF8] transition-colors duration-200 animate-fade-in-up"
+                style={{ animationDelay: `${i * 55}ms` }}
+              >
+                {section.name}
+              </a>
+            ))}
+
+            {/* Social links in menu */}
+            <div
+              className="mt-6 flex items-center gap-4 animate-fade-in-up"
+              style={{ animationDelay: "360ms" }}
+            >
+              <a
+                href={User.social.github.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 text-[#64748B] hover:text-[#F8FAFC] transition-colors"
+                aria-label="GitHub profile"
+              >
+                <Icon icon="lucide:github" className="w-5 h-5" />
+              </a>
+              <a
+                href={User.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 text-[#64748B] hover:text-[#60A5FA] transition-colors"
+                aria-label="LinkedIn profile"
+              >
+                <Icon icon="meteor-icons:linkedin" className="w-5 h-5" />
+              </a>
+            </div>
+
+            {/* Divider label */}
+            <p
+              className="absolute bottom-10 text-xs text-[#334155] dark:text-[#334155] animate-fade-in-up"
+              style={{ animationDelay: "420ms" }}
+            >
+              Press <kbd className="mx-1 px-1.5 py-0.5 rounded bg-white/5 text-[10px]">Esc</kbd> to close
+            </p>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
