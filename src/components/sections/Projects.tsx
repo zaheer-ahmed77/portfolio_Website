@@ -1,5 +1,6 @@
 import ProjectCard from "@/components/cards/ProjectCard";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import userData from "@/data/user.json";
 
 type Repo = {
   name: string;
@@ -14,7 +15,9 @@ type Repo = {
   image?: string;
 };
 
-const PROJECTS: Repo[] = [
+// Curated baseline preserves custom copy/images for legacy repos lacking GitHub topics/assets,
+// while GitHub API repos tagged `include` (e.g. NeuroMed and future repos) sync automatically.
+const CURATED_PROJECTS: Repo[] = [
   {
     name: "Zaheer's AI",
     html_url: "https://github.com/zaheer-ahmed77/zaheers-ai",
@@ -66,18 +69,91 @@ const PROJECTS: Repo[] = [
     name: "NeuroMed",
     html_url: "https://github.com/zaheer-ahmed77/NeuroMed",
     description:
-      "Engineered a robust backend system for brain tumor classification using Python and advanced CNN architectures (EfficientNetV2-S). Integrated Explainable AI (XAI) to provide transparent, interpretable diagnostic insights for medical professionals.",
-    topics: ["python", "efficientnetv2-s", "cnn", "explainable-ai"],
+      "Clinical-grade multimodal AI platform for brain tumor detection & explainable diagnostics (React, FastAPI, EfficientNetV2-S, Grad-CAM XAI).",
+    topics: ["react", "python", "fastapi", "efficientnetv2-s", "explainable-ai"],
     fork: false,
-    created_at: "2026-01-01T00:00:00Z",
+    created_at: "2026-10-10T15:43:42Z",
     updated_at: new Date().toISOString(),
     full_name: "zaheer-ahmed77/NeuroMed",
-    homepage: "",
+    homepage: "https://neuromedpk.app",
   },
 ];
 
+async function getProjects(): Promise<Repo[]> {
+  const { userName, reposFetchLimit } = userData.social.github;
+
+  try {
+    const response = await fetch(
+      `https://api.github.com/users/${userName}/repos?sort=created&direction=desc&per_page=${reposFetchLimit || 20}`,
+      {
+        headers: {
+          Accept: "application/vnd.github+json",
+          ...(process.env.GITHUB_TOKEN
+            ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+            : {}),
+        },
+        next: { revalidate: 3600 },
+      }
+    );
+
+    if (!response.ok) {
+      return CURATED_PROJECTS;
+    }
+
+    const repos = (await response.json()) as Partial<Repo>[];
+    if (!Array.isArray(repos)) {
+      return CURATED_PROJECTS;
+    }
+
+    const includedRepos = repos.filter(
+      (repo): repo is Repo =>
+        !repo.fork &&
+        Boolean(repo.full_name) &&
+        Array.isArray(repo.topics) &&
+        repo.topics.includes("include")
+    );
+
+    const byFullName = new Map(
+      includedRepos.map((repo) => [repo.full_name.toLowerCase(), repo])
+    );
+
+    const merged = CURATED_PROJECTS.map((curated) => {
+      const live = byFullName.get(curated.full_name.toLowerCase());
+      if (!live) return curated;
+      byFullName.delete(curated.full_name.toLowerCase());
+      return {
+        ...curated,
+        html_url: live.html_url || curated.html_url,
+        description: live.description || curated.description,
+        topics: live.topics?.length ? live.topics : curated.topics,
+        created_at: live.created_at || curated.created_at,
+        updated_at: live.updated_at || curated.updated_at,
+        homepage: live.homepage || curated.homepage,
+      };
+    });
+
+    // Append any new GitHub repos tagged `include` that aren't in CURATED_PROJECTS
+    const extras: Repo[] = Array.from(byFullName.values()).map((repo) => ({
+      name: repo.name,
+      html_url: repo.html_url,
+      description: repo.description || "",
+      topics: repo.topics || [],
+      fork: Boolean(repo.fork),
+      created_at: repo.created_at,
+      updated_at: repo.updated_at,
+      full_name: repo.full_name,
+      homepage: repo.homepage || "",
+    }));
+
+    return [...merged, ...extras];
+  } catch {
+    return CURATED_PROJECTS;
+  }
+}
+
 export default async function Projects() {
-  const [featured, ...rest] = PROJECTS;
+  const projects = await getProjects();
+  const [featured, ...rest] = projects;
 
   return (
     <section
