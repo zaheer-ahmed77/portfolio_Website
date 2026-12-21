@@ -5,11 +5,11 @@ import Icon from "../ui/Icon";
 import User from "@/data/user.json";
 
 const NAV_SECTIONS = [
-  { name: "home", href: "#home" },
-  { name: "about", href: "#about" },
-  { name: "skills", href: "#skills" },
-  { name: "projects", href: "#projects" },
-  { name: "achievements", href: "#achievements" },
+  { name: "intro", href: "#home" },
+  { name: "work", href: "#projects" },
+  { name: "approach", href: "#about" },
+  { name: "toolkit", href: "#skills" },
+  { name: "journey", href: "#achievements" },
   { name: "contact", href: "#contact" },
 ];
 
@@ -103,7 +103,7 @@ export default function Header() {
             className="flex items-center gap-2.5 rounded-full pl-1 pr-2 py-1 group focus-visible:outline-none"
             aria-label="Zaheer Ahmed — go to top"
           >
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6d28d9] to-[#4f46e5] flex items-center justify-center font-bold text-[11px] text-white tracking-tight shadow-[0_4px_12px_-2px_rgba(109,40,217,0.5)] group-hover:shadow-[0_6px_16px_-2px_rgba(109,40,217,0.6)] transition-shadow duration-300 select-none">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#174a3b] to-[#a34f2b] flex items-center justify-center font-bold text-[11px] text-white tracking-tight shadow-[0_4px_12px_-2px_rgba(23,74,59,0.5)] group-hover:shadow-[0_6px_16px_-2px_rgba(23,74,59,0.6)] transition-shadow duration-300 select-none">
               ZA
             </span>
             <span className="hidden sm:block text-sm font-semibold text-[#1d1d1f] tracking-tight">
@@ -118,7 +118,7 @@ export default function Header() {
                 key={section.name}
                 href={section.href}
                 className="nav-link capitalize"
-                aria-current={active === section.name ? "true" : undefined}
+                aria-current={active === section.href.slice(1) ? "true" : undefined}
                 role="listitem"
               >
                 {section.name}
@@ -172,7 +172,7 @@ export default function Header() {
           <button
             aria-label="Close navigation menu"
             onClick={closeMenu}
-            className="absolute inset-0 w-full h-full bg-[#f5f5f7]/94 backdrop-blur-3xl cursor-default"
+            className="absolute inset-0 w-full h-full bg-[#f6f4ec]/94 backdrop-blur-3xl cursor-default"
             tabIndex={-1}
           />
 
@@ -184,8 +184,8 @@ export default function Header() {
                 href={section.href}
                 onClick={closeMenu}
                 className={`text-[1.75rem] font-semibold capitalize tracking-tight transition-colors duration-200 animate-fade-in-up py-2 ${
-                  active === section.name
-                    ? "text-[#6d28d9]"
+                  active === section.href.slice(1)
+                    ? "text-[#174a3b]"
                     : "text-[#3a3a3c] hover:text-[#1d1d1f]"
                 }`}
                 style={{ animationDelay: `${i * 55}ms` }}

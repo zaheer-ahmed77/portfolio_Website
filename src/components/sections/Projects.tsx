@@ -169,7 +169,7 @@ export default async function Projects() {
     >
       {/* Accent */}
       <div
-        className="aurora top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[500px] bg-[#ddd6fe]/40"
+        className="aurora top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[500px] bg-[#e5dcc8]/40"
         aria-hidden="true"
       />
 

@@ -99,9 +99,9 @@ function HeroTerminal() {
                 return (
                   <div key={i} className="flex items-center gap-1.5">
                     <span className="text-[#86868b]">~</span>
-                    <span className="text-[#6d28d9]">$</span>
+                    <span className="text-[#174a3b]">$</span>
                     <span
-                      className="inline-block w-2 h-[14px] bg-[#6d28d9] ml-0.5"
+                      className="inline-block w-2 h-[14px] bg-[#174a3b] ml-0.5"
                       style={{ animation: "terminalCursor 1.1s step-end infinite" }}
                     />
                   </div>
@@ -112,11 +112,11 @@ function HeroTerminal() {
                 return (
                   <div key={i} className="flex gap-1.5">
                     <span className="text-[#86868b] flex-shrink-0">{line.prompt}</span>
-                    <span className="text-[#6d28d9] flex-shrink-0">$</span>
+                    <span className="text-[#174a3b] flex-shrink-0">$</span>
                     <span className="text-[#1d1d1f] font-medium">{line.cmd}</span>
                     {isLast && !isCursorLine && (
                       <span
-                        className="inline-block w-2 h-[14px] bg-[#6d28d9] ml-0.5 self-center"
+                        className="inline-block w-2 h-[14px] bg-[#174a3b] ml-0.5 self-center"
                         style={{ animation: "terminalCursor 1.1s step-end infinite" }}
                       />
                     )}
@@ -138,7 +138,7 @@ function HeroTerminal() {
                           __html: line.out
                             .replace(
                               /"([^"]+)":/g,
-                              '<span style="color:#6d28d9">"$1"</span>:'
+                              '<span style="color:#174a3b">"$1"</span>:'
                             )
                             .replace(
                               /\[([^\]]+)\]/g,
@@ -174,7 +174,7 @@ function HeroTerminal() {
             >
               <Icon
                 icon={card.icon}
-                className="w-4 h-4 text-[#6d28d9] mx-auto mb-1.5"
+                className="w-4 h-4 text-[#174a3b] mx-auto mb-1.5"
               />
               <p className="text-base font-bold text-[#1d1d1f] leading-none tracking-tight">
                 {card.value}
@@ -234,7 +234,7 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] flex flex-col overflow-hidden bg-[#f5f5f7]"
+      className="relative min-h-[100dvh] flex flex-col overflow-hidden bg-[#f6f4ec]"
     >
       {/* ── 3D Liquid Glass scene (decorative, aria-labelled) ── */}
       <HeroScene />
@@ -247,11 +247,11 @@ export default function Home() {
 
       {/* Aurora washes — brand tint */}
       <div
-        className="aurora top-[-12%] right-[-6%] w-[560px] h-[560px] bg-[#c4b5fd]/45"
+        className="aurora top-[-12%] right-[-6%] w-[560px] h-[560px] bg-[#d6b68a]/45"
         aria-hidden="true"
       />
       <div
-        className="aurora bottom-[-8%] left-[-6%] w-[420px] h-[420px] bg-[#bfdbfe]/50"
+        className="aurora bottom-[-8%] left-[-6%] w-[420px] h-[420px] bg-[#cad9cf]/50"
         aria-hidden="true"
       />
 
@@ -302,7 +302,7 @@ export default function Home() {
                 {displayedRole}
               </span>
               <span
-                className="inline-block w-[2px] h-[1.05em] ml-[3px] bg-[#6d28d9] animate-blink rounded-[1px] flex-shrink-0"
+                className="inline-block w-[2px] h-[1.05em] ml-[3px] bg-[#174a3b] animate-blink rounded-[1px] flex-shrink-0"
                 aria-hidden="true"
               />
             </div>
@@ -368,7 +368,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${User.name}'s Website`}
-                  className="p-2.5 rounded-full text-[#5f5f63] hover:text-[#6d28d9] hover:bg-[#6d28d9]/8 transition-all duration-200 min-w-11 min-h-11 flex items-center justify-center"
+                  className="p-2.5 rounded-full text-[#5f5f63] hover:text-[#174a3b] hover:bg-[#174a3b]/8 transition-all duration-200 min-w-11 min-h-11 flex items-center justify-center"
                 >
                   <Icon icon="lucide:globe" className="w-5 h-5" />
                 </a>
@@ -390,10 +390,10 @@ export default function Home() {
         <a
           href="#about"
           aria-label="Scroll to About section"
-          className="flex flex-col items-center gap-1.5 text-[#86868b] hover:text-[#6d28d9] transition-colors duration-200 group"
+          className="flex flex-col items-center gap-1.5 text-[#86868b] hover:text-[#174a3b] transition-colors duration-200 group"
         >
           <div
-            className="w-[1.5px] h-7 bg-gradient-to-b from-transparent to-[#6d28d9]/50 group-hover:to-[#6d28d9] transition-all duration-300"
+            className="w-[1.5px] h-7 bg-gradient-to-b from-transparent to-[#174a3b]/50 group-hover:to-[#174a3b] transition-all duration-300"
             aria-hidden="true"
           />
           <Icon

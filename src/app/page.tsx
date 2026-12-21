@@ -5,9 +5,9 @@ export default function Page() {
     <>
       <Home />
       <main id="main">
+        <Projects />
         <About />
         <Skills />
-        <Projects />
         <Achievements />
         <Contact />
       </main>

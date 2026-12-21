@@ -42,7 +42,7 @@ export default function About() {
     >
       {/* Background accent */}
       <div
-        className="aurora top-0 right-[-8%] w-[480px] h-[480px] bg-[#ddd6fe]/50"
+        className="aurora top-0 right-[-8%] w-[480px] h-[480px] bg-[#e5dcc8]/50"
         aria-hidden="true"
       />
 
@@ -74,12 +74,12 @@ export default function About() {
                 {STATS.map((stat) => (
                   <div
                     key={stat.label}
-                    className="p-4 rounded-2xl bg-[#f5f5f7] border border-black/[0.06] text-center"
+                    className="p-4 rounded-2xl bg-[#f6f4ec] border border-black/[0.06] text-center"
                   >
                     <p className="text-2xl font-bold gradient-text leading-none tracking-tight">
                       {stat.value}
                     </p>
-                    <p className="mt-1.5 text-[11px] text-[#6d28d9] font-semibold uppercase tracking-wider">
+                    <p className="mt-1.5 text-[11px] text-[#174a3b] font-semibold uppercase tracking-wider">
                       {stat.label}
                     </p>
                   </div>
@@ -90,7 +90,7 @@ export default function About() {
               <div className="mt-6 inline-flex items-center gap-2 text-sm text-[#5f5f63]">
                 <Icon
                   icon="lucide:map-pin"
-                  className="w-4 h-4 text-[#6d28d9] flex-shrink-0"
+                  className="w-4 h-4 text-[#174a3b] flex-shrink-0"
                   aria-hidden="true"
                 />
                 <span>{User.location}</span>
@@ -127,7 +127,7 @@ export default function About() {
                   style={{
                     width: 285,
                     height: 285,
-                    borderColor: "rgba(109,40,217,0.4)",
+                    borderColor: "rgba(23,74,59,0.4)",
                     borderWidth: "1.5px",
                   }}
                   aria-hidden="true"
@@ -148,14 +148,14 @@ export default function About() {
 
                 {/* ── Soft glow behind image ── */}
                 <div
-                  className="absolute rounded-full bg-[#c4b5fd]/40 blur-2xl"
+                  className="absolute rounded-full bg-[#d6b68a]/40 blur-2xl"
                   style={{ width: 210, height: 210 }}
                   aria-hidden="true"
                 />
 
                 {/* ── Circular profile image ── */}
                 <div
-                  className="relative rounded-full overflow-hidden z-10 ring-[3px] ring-white shadow-[0_16px_48px_-12px_rgba(109,40,217,0.35)]"
+                  className="relative rounded-full overflow-hidden z-10 ring-[3px] ring-white shadow-[0_16px_48px_-12px_rgba(23,74,59,0.35)]"
                   style={{ width: 172, height: 172 }}
                 >
                   <Image

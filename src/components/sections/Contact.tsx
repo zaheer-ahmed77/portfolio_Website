@@ -125,7 +125,7 @@ export default function Contact() {
     >
       {/* Accent */}
       <div
-        className="aurora bottom-0 right-[-4%] w-96 h-96 bg-[#bfdbfe]/45"
+        className="aurora bottom-0 right-[-4%] w-96 h-96 bg-[#cad9cf]/45"
         aria-hidden="true"
       />
 
@@ -149,7 +149,7 @@ export default function Contact() {
             </p>
 
             {/* Contact details — iOS grouped list */}
-            <div className="rounded-[20px] border border-black/[0.06] bg-[#f5f5f7] overflow-hidden">
+            <div className="rounded-[20px] border border-black/[0.06] bg-[#f6f4ec] overflow-hidden">
               {CONTACT_INFO.map((item, i) => (
                 <div
                   key={item.id}
@@ -160,7 +160,7 @@ export default function Contact() {
                   <div className="flex-shrink-0 w-9 h-9 rounded-full bg-white border border-black/[0.06] shadow-sm flex items-center justify-center">
                     <Icon
                       icon={item.icon}
-                      className="w-4 h-4 text-[#6d28d9]"
+                      className="w-4 h-4 text-[#174a3b]"
                       aria-hidden="true"
                     />
                   </div>
@@ -172,7 +172,7 @@ export default function Contact() {
                       <a
                         id={item.id}
                         href={item.href}
-                        className="text-sm text-[#1d1d1f] font-medium hover:text-[#6d28d9] transition-colors duration-200 break-all cursor-pointer"
+                        className="text-sm text-[#1d1d1f] font-medium hover:text-[#174a3b] transition-colors duration-200 break-all cursor-pointer"
                       >
                         {item.value}
                       </a>

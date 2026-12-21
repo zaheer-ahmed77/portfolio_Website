@@ -106,15 +106,15 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-[var(--section-y)] bg-[#f5f5f7] overflow-hidden"
+      className="relative py-[var(--section-y)] bg-[#f6f4ec] overflow-hidden"
     >
       {/* Accent blobs */}
       <div
-        className="aurora bottom-0 left-[-4%] w-96 h-96 bg-[#bfdbfe]/45"
+        className="aurora bottom-0 left-[-4%] w-96 h-96 bg-[#cad9cf]/45"
         aria-hidden="true"
       />
       <div
-        className="aurora top-0 right-[-2%] w-72 h-72 bg-[#ddd6fe]/45"
+        className="aurora top-0 right-[-2%] w-72 h-72 bg-[#e5dcc8]/45"
         aria-hidden="true"
       />
 
@@ -145,18 +145,18 @@ export default function Skills() {
           return (
             <div key={cat.label}>
               {/* Category label */}
-              <p className="max-w-7xl mx-auto px-6 md:px-10 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6d28d9] mb-3">
+              <p className="max-w-7xl mx-auto px-6 md:px-10 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#174a3b] mb-3">
                 {cat.label}
               </p>
 
               {/* Edge fades for marquee */}
               <div className="relative">
                 <div
-                  className="absolute left-0 inset-y-0 w-16 sm:w-24 bg-gradient-to-r from-[#f5f5f7] to-transparent z-10 pointer-events-none"
+                  className="absolute left-0 inset-y-0 w-16 sm:w-24 bg-gradient-to-r from-[#f6f4ec] to-transparent z-10 pointer-events-none"
                   aria-hidden="true"
                 />
                 <div
-                  className="absolute right-0 inset-y-0 w-16 sm:w-24 bg-gradient-to-l from-[#f5f5f7] to-transparent z-10 pointer-events-none"
+                  className="absolute right-0 inset-y-0 w-16 sm:w-24 bg-gradient-to-l from-[#f6f4ec] to-transparent z-10 pointer-events-none"
                   aria-hidden="true"
                 />
                 <MarqueeRow
