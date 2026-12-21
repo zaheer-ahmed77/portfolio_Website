@@ -9,7 +9,7 @@
 
 :root {
   /* ── Color · semantic tokens (light) ─────────────────────────── */
-  --color-bg: #f5f5f7; /* page background (iOS systemGroupedBackground) */
+  --color-bg: #f6f4ec; /* page background (iOS systemGroupedBackground) */
   --color-bg-alt: #ffffff; /* alternating section background */
   --color-surface: #ffffff; /* solid card surface */
   --color-glass: rgba(255, 255, 255, 0.72); /* translucent glass */
@@ -24,10 +24,10 @@
   --color-border-strong: rgba(0, 0, 0, 0.14);
   --color-hairline: rgba(255, 255, 255, 0.75);
 
-  --color-accent: #6d28d9; /* brand violet — 8.6:1 on white */
-  --color-accent-strong: #5b21b6;
-  --color-accent-soft: rgba(109, 40, 217, 0.08);
-  --color-accent-border: rgba(109, 40, 217, 0.22);
+  --color-accent: #174a3b; /* brand violet — 8.6:1 on white */
+  --color-accent-strong: #123b30;
+  --color-accent-soft: rgba(23, 74, 59, 0.08);
+  --color-accent-border: rgba(23, 74, 59, 0.22);
   --color-on-accent: #ffffff;
 
   --color-success: #15803d;
@@ -84,12 +84,12 @@ body {
 }
 
 ::selection {
-  background: rgba(109, 40, 217, 0.18);
+  background: rgba(23, 74, 59, 0.18);
   color: var(--color-foreground);
 }
 
 :focus-visible {
-  outline: 2px solid rgba(109, 40, 217, 0.75);
+  outline: 2px solid rgba(23, 74, 59, 0.75);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -150,7 +150,7 @@ body {
 
 /* Gradient brand text */
 .gradient-text {
-  background: linear-gradient(120deg, #6d28d9 0%, #7c3aed 55%, #4f46e5 100%);
+  background: linear-gradient(120deg, #174a3b 0%, #24634f 55%, #a34f2b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -174,7 +174,7 @@ body {
   display: inline-block;
   width: 22px;
   height: 1.5px;
-  background: linear-gradient(90deg, #6d28d9, rgba(109, 40, 217, 0.15));
+  background: linear-gradient(90deg, #174a3b, rgba(23, 74, 59, 0.15));
   border-radius: 2px;
   flex-shrink: 0;
 }
@@ -231,7 +231,7 @@ body {
   justify-content: center;
   gap: 8px;
   padding: 13px 28px;
-  background: linear-gradient(135deg, #6d28d9, #7c3aed);
+  background: linear-gradient(135deg, #174a3b, #24634f);
   color: var(--color-on-accent);
   font-weight: 600;
   font-size: 0.9375rem;
@@ -245,11 +245,11 @@ body {
   text-decoration: none;
   white-space: nowrap;
   line-height: 1;
-  box-shadow: 0 4px 14px -4px rgba(109, 40, 217, 0.45);
+  box-shadow: 0 4px 14px -4px rgba(23, 74, 59, 0.45);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -6px rgba(109, 40, 217, 0.5);
+  box-shadow: 0 10px 24px -6px rgba(23, 74, 59, 0.5);
 }
 .btn-primary:active {
   transform: translateY(0) scale(0.98);
@@ -333,7 +333,7 @@ body {
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #6d28d9, #4f46e5);
+  background: linear-gradient(90deg, #174a3b, #a34f2b);
   transform-origin: left center;
 }
 
@@ -425,8 +425,8 @@ body {
 }
 .form-input:focus {
   background: #ffffff;
-  border-color: rgba(109, 40, 217, 0.45);
-  box-shadow: 0 0 0 3.5px rgba(109, 40, 217, 0.14);
+  border-color: rgba(23, 74, 59, 0.45);
+  box-shadow: 0 0 0 3.5px rgba(23, 74, 59, 0.14);
 }
 .form-input.error {
   border-color: rgba(185, 28, 28, 0.45);
@@ -448,8 +448,8 @@ body {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(109, 40, 217, 0.22) 4%,
-    rgba(109, 40, 217, 0.22) 96%,
+    rgba(23, 74, 59, 0.22) 4%,
+    rgba(23, 74, 59, 0.22) 96%,
     transparent
   );
 }
@@ -460,7 +460,7 @@ body {
 .dot-grid {
   background-image: radial-gradient(
     circle,
-    rgba(109, 40, 217, 0.08) 1px,
+    rgba(23, 74, 59, 0.08) 1px,
     transparent 1px
   );
   background-size: 34px 34px;
@@ -491,7 +491,7 @@ body {
   left: 50%;
   transform: translateX(-50%);
   padding: 10px 22px;
-  background: #5b21b6;
+  background: #123b30;
   color: white;
   font-weight: 600;
   font-size: 0.875rem;
@@ -758,4 +758,38 @@ body {
   .animate-float {
     animation-play-state: paused !important;
   }
+}
+
+/* Editorial portfolio system — warm paper, botanical ink, restrained copper. */
+:root {
+  --color-bg: #f6f4ec;
+  --color-bg-alt: #efede4;
+  --color-surface: #fffef9;
+  --color-glass: rgba(255, 254, 249, .88);
+  --color-glass-strong: rgba(255, 254, 249, .96);
+  --color-foreground: #19231f;
+  --color-foreground-2: #33443b;
+  --color-muted: #53615a;
+  --color-faint: #647169;
+  --color-border: rgba(25, 35, 31, .13);
+  --color-border-strong: rgba(25, 35, 31, .24);
+  --color-accent: #174a3b;
+  --color-accent-strong: #123b30;
+  --color-accent-soft: rgba(23, 74, 59, .08);
+  --color-accent-border: rgba(23, 74, 59, .24);
+  --color-on-accent: #ffffff;
+  --section-y: clamp(4rem, 8vw, 7rem);
+}
+html { background: #f6f4ec; }
+body { background: #f6f4ec; }
+.card-surface { border-radius: 8px; box-shadow: 0 1px 1px rgba(25,35,31,.03); }
+.btn-primary { border-radius: 5px; background: #174a3b; box-shadow: none; }
+.btn-primary:hover { background: #123b30; box-shadow: 0 5px 16px rgba(23,74,59,.16); }
+.section-label { color: #174a3b; letter-spacing: .16em; }
+.gradient-text { background: none; color: #174a3b; -webkit-text-fill-color: currentColor; }
+.glass, .glass-strong, .glass-panel { box-shadow: none; }
+:focus-visible { outline: 3px solid #a34f2b; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }

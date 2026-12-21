@@ -35,7 +35,7 @@ export default function AchievementCard({ achievement }: Props) {
           href={achievement.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1 text-sm text-[#5f5f63] hover:text-[#6d28d9] transition-colors cursor-pointer"
+          className="group inline-flex items-center gap-1 text-sm text-[#5f5f63] hover:text-[#174a3b] transition-colors cursor-pointer"
         >
           {achievement.place}
           <Icon
@@ -64,7 +64,7 @@ export default function AchievementCard({ achievement }: Props) {
                 key={i}
                 className="flex items-start gap-2.5 text-sm text-[#5f5f63]"
               >
-                <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#6d28d9]/60" />
+                <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#174a3b]/60" />
                 {item}
               </li>
             ))}

@@ -64,7 +64,7 @@ export default function HeroScene() {
     grad.addColorStop(0, "#ffffff");
     grad.addColorStop(0.45, "#ece9fe");
     grad.addColorStop(0.8, "#e4edff");
-    grad.addColorStop(1, "#f5f5f7");
+    grad.addColorStop(1, "#f6f4ec");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 512);
     // second soft violet blob for depth

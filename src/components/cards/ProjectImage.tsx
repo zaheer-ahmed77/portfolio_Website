@@ -20,7 +20,7 @@ export function ProjectImage({
     return (
       <div
         className="w-full h-full flex flex-col items-center justify-center gap-3 select-none
-          bg-gradient-to-br from-[#f5f5f7] via-[#ede9fe] to-[#e0e7ff]"
+          bg-gradient-to-br from-[#f6f4ec] via-[#ede9fe] to-[#e0e7ff]"
         aria-label={`Preview not available for ${projectName}`}
       >
         <div className="flex flex-col items-center gap-2 px-6 text-center">
@@ -30,7 +30,7 @@ export function ProjectImage({
               height="18"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="rgba(109,40,217,0.7)"
+              stroke="rgba(23,74,59,0.7)"
               strokeWidth="1.5"
             >
               <polyline points="16 18 22 12 16 6" />
@@ -44,7 +44,7 @@ export function ProjectImage({
             {topics.slice(0, 4).map((t) => (
               <span
                 key={t}
-                className="text-[10px] px-2 py-0.5 rounded-full bg-white/80 text-[#6d28d9] border border-[#6d28d9]/15"
+                className="text-[10px] px-2 py-0.5 rounded-full bg-white/80 text-[#174a3b] border border-[#174a3b]/15"
               >
                 {t}
               </span>
@@ -52,7 +52,7 @@ export function ProjectImage({
           </div>
           <p className="text-[10px] text-[#86868b] mt-2">
             Add{" "}
-            <code className="text-[#6d28d9]">assets/preview.webp</code> to repo
+            <code className="text-[#174a3b]">assets/preview.webp</code> to repo
           </p>
         </div>
       </div>

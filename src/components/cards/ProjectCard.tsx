@@ -73,7 +73,7 @@ function formatTechName(tech: string): string {
 /* ── Shared bits ────────────────────────────────────────────────── */
 function DatePill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#6d28d9]/8 text-[#5b21b6] border border-[#6d28d9]/15 leading-none">
+    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#174a3b]/8 text-[#123b30] border border-[#174a3b]/15 leading-none">
       {label}
     </span>
   );
@@ -96,7 +96,7 @@ function CardActions({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Visit live site for ${project.name}`}
-          className={`${pad} rounded-full text-[#5f5f63] hover:text-[#6d28d9] hover:bg-[#6d28d9]/8 transition-all duration-200 min-w-11 min-h-11 flex items-center justify-center cursor-pointer`}
+          className={`${pad} rounded-full text-[#5f5f63] hover:text-[#174a3b] hover:bg-[#174a3b]/8 transition-all duration-200 min-w-11 min-h-11 flex items-center justify-center cursor-pointer`}
         >
           <Icon icon="lucide:external-link" className={icon} />
         </a>
@@ -138,7 +138,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
       <article className="group relative card-surface overflow-hidden rounded-[22px] hover:-translate-y-1">
         <div className="grid grid-cols-1 md:grid-cols-2 min-h-[320px]">
           {/* Image */}
-          <div className="relative h-56 md:h-auto overflow-hidden bg-[#f5f5f7]">
+          <div className="relative h-56 md:h-auto overflow-hidden bg-[#f6f4ec]">
             <ProjectImage
               src={imageUrl}
               alt={`Screenshot of ${project.name}`}
@@ -162,13 +162,13 @@ export default function ProjectCard({ project, featured = false }: Props) {
               <Link
                 href={href}
                 target="_blank"
-                className="hover:text-[#6d28d9] transition-colors duration-200 after:absolute after:inset-0 after:z-10 cursor-pointer"
+                className="hover:text-[#174a3b] transition-colors duration-200 after:absolute after:inset-0 after:z-10 cursor-pointer"
               >
                 {formatTechName(project.name)}
               </Link>
               <Icon
                 icon="lucide:arrow-up-right"
-                className="inline-block ml-2 text-[#6d28d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="inline-block ml-2 text-[#174a3b] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 width="20"
                 height="20"
                 aria-hidden="true"
@@ -185,7 +185,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
               {visibleTopics.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] border border-black/[0.06] text-[#3a3a3c]"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f6f4ec] border border-black/[0.06] text-[#3a3a3c]"
                 >
                   {formatTechName(tech)}
                 </span>
@@ -201,7 +201,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
   return (
     <article className="group relative card-surface overflow-hidden rounded-[22px] flex flex-col h-full hover:-translate-y-1">
       {/* Image */}
-      <div className="relative h-44 overflow-hidden bg-[#f5f5f7] flex-shrink-0">
+      <div className="relative h-44 overflow-hidden bg-[#f6f4ec] flex-shrink-0">
         <ProjectImage
           src={imageUrl}
           alt={`Screenshot of ${project.name}`}
@@ -224,13 +224,13 @@ export default function ProjectCard({ project, featured = false }: Props) {
           <Link
             href={href}
             target="_blank"
-            className="hover:text-[#6d28d9] transition-colors duration-200 after:absolute after:inset-0 after:z-10 cursor-pointer"
+            className="hover:text-[#174a3b] transition-colors duration-200 after:absolute after:inset-0 after:z-10 cursor-pointer"
           >
             {formatTechName(project.name)}
           </Link>
           <Icon
             icon="lucide:arrow-up-right"
-            className="inline-block ml-1.5 text-[#6d28d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="inline-block ml-1.5 text-[#174a3b] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             width="16"
             height="16"
             aria-hidden="true"
@@ -247,7 +247,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
           {visibleTopics.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] border border-black/[0.06] text-[#3a3a3c]"
+              className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#f6f4ec] border border-black/[0.06] text-[#3a3a3c]"
             >
               {formatTechName(tech)}
             </span>

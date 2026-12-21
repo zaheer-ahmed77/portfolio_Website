@@ -26,8 +26,8 @@ export default function AchivementName({
       onClick={() => setCurrentId(achievement.id)}
       className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
         isActive
-          ? "bg-[#6d28d9]/8 border-[#6d28d9]/30 text-[#1d1d1f]"
-          : "bg-white border-black/[0.07] text-[#5f5f63] hover:bg-[#f5f5f7] hover:border-black/[0.12]"
+          ? "bg-[#174a3b]/8 border-[#174a3b]/30 text-[#1d1d1f]"
+          : "bg-white border-black/[0.07] text-[#5f5f63] hover:bg-[#f6f4ec] hover:border-black/[0.12]"
       }`}
       aria-pressed={isActive}
     >

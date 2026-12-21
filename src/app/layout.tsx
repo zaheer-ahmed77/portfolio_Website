@@ -1,13 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import User from "@/data/user.json";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: `${User.name} | ${User.title}`,
@@ -64,15 +57,15 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5f5f7",
+  themeColor: "#f6f4ec",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
-      <body className="bg-[#f5f5f7] text-[#1d1d1f]">
+    <html lang="en" className="antialiased">
+      <body className="bg-[#f6f4ec] text-[#1d1d1f]">
         <a href="#main" className="skip-link">
           Skip to main content
         </a>

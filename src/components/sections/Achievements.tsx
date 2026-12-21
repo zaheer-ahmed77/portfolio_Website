@@ -47,9 +47,9 @@ const TYPE_META = {
   },
   leadership: {
     icon: "lucide:users",
-    color: "text-[#6d28d9]",
-    bg: "bg-[#6d28d9]/8",
-    border: "border-[#6d28d9]/20",
+    color: "text-[#174a3b]",
+    bg: "bg-[#174a3b]/8",
+    border: "border-[#174a3b]/20",
     label: "Leadership",
   },
   cert: {
@@ -77,7 +77,7 @@ function TimelineItem({
       {/* Timeline dot */}
       <div
         className="absolute left-0 top-5 flex items-center justify-center w-9 h-9 rounded-full bg-white border z-10 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.1)]"
-        style={{ borderColor: "rgba(109,40,217,0.25)" }}
+        style={{ borderColor: "rgba(23,74,59,0.25)" }}
       >
         <Icon icon={meta.icon} className={`w-4 h-4 ${meta.color}`} aria-hidden="true" />
       </div>
@@ -112,7 +112,7 @@ function TimelineItem({
             href={achievement.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/link mt-1 inline-flex items-center gap-1 text-sm text-[#5f5f63] hover:text-[#6d28d9] transition-colors duration-200 cursor-pointer"
+            className="group/link mt-1 inline-flex items-center gap-1 text-sm text-[#5f5f63] hover:text-[#174a3b] transition-colors duration-200 cursor-pointer"
           >
             {achievement.place}
             <Icon
@@ -140,7 +140,7 @@ function TimelineItem({
                 key={i}
                 className="flex items-start gap-2.5 text-body-sm text-[#5f5f63]"
               >
-                <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#6d28d9]/60" />
+                <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#174a3b]/60" />
                 {item}
               </li>
             ))}
@@ -156,15 +156,15 @@ export default function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative py-[var(--section-y)] bg-[#f5f5f7] overflow-hidden"
+      className="relative py-[var(--section-y)] bg-[#f6f4ec] overflow-hidden"
     >
       {/* Accent */}
       <div
-        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6d28d9]/25 to-transparent"
+        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#174a3b]/25 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="aurora top-16 right-[-4%] w-96 h-96 bg-[#ddd6fe]/45"
+        className="aurora top-16 right-[-4%] w-96 h-96 bg-[#e5dcc8]/45"
         aria-hidden="true"
       />
 

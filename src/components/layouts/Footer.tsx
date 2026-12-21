@@ -11,7 +11,7 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#f5f5f7] border-t border-black/[0.07]">
+    <footer className="bg-[#f6f4ec] border-t border-black/[0.07]">
       <div className="max-w-7xl mx-auto px-6 md:px-10 py-12">
         {/* Top row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 pb-8 border-b border-black/[0.07]">
@@ -21,7 +21,7 @@ export default function Footer() {
             className="flex items-center gap-2.5 group"
             aria-label="Scroll to top"
           >
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6d28d9] to-[#4f46e5] flex items-center justify-center font-bold text-[11px] text-white tracking-tight shadow-[0_4px_12px_-2px_rgba(109,40,217,0.4)] group-hover:shadow-[0_6px_16px_-2px_rgba(109,40,217,0.55)] transition-shadow duration-300 select-none">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#174a3b] to-[#a34f2b] flex items-center justify-center font-bold text-[11px] text-white tracking-tight shadow-[0_4px_12px_-2px_rgba(23,74,59,0.4)] group-hover:shadow-[0_6px_16px_-2px_rgba(23,74,59,0.55)] transition-shadow duration-300 select-none">
               ZA
             </span>
             <span className="text-sm font-semibold text-[#1d1d1f] tracking-tight">
@@ -49,7 +49,7 @@ export default function Footer() {
           <a
             href="#home"
             aria-label="Back to top"
-            className="flex items-center justify-center w-11 h-11 rounded-full border border-black/[0.08] bg-white text-[#5f5f63] hover:text-[#6d28d9] hover:border-[#6d28d9]/30 shadow-sm transition-all duration-200 self-start sm:self-auto cursor-pointer"
+            className="flex items-center justify-center w-11 h-11 rounded-full border border-black/[0.08] bg-white text-[#5f5f63] hover:text-[#174a3b] hover:border-[#174a3b]/30 shadow-sm transition-all duration-200 self-start sm:self-auto cursor-pointer"
           >
             <Icon icon="lucide:arrow-up" className="w-4 h-4" />
           </a>
