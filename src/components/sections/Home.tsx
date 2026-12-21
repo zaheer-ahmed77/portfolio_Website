@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import Header from "@/components/layouts/Header";
+import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import User from "@/data/user.json";
 
@@ -33,162 +33,6 @@ const ROLES = [
 ];
 
 const TECH_CHIPS = ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "AI/ML"];
-
-/* ────────────────────────────────────────────────────────────────────
-   HERO RIGHT — Developer Terminal + Stats Cards
-   Preserved from the original site, re-skinned as iOS Liquid Glass:
-   a frosted console over the live 3D scene + floating stat cards.
-   ───────────────────────────────────────────────────────────────── */
-const TERMINAL_LINES = [
-  { prompt: "~", cmd: "whoami",           out: "zaheer-ahmed"               },
-  { prompt: "~", cmd: "cat stack.json",   out: null                         },
-  { prompt: null, cmd: null,              out: "{"                          },
-  { prompt: null, cmd: null,              out: '  "frontend": ["React", "Next.js", "TypeScript"],' },
-  { prompt: null, cmd: null,              out: '  "backend":  ["Node.js", "Hono", "FastAPI"],'      },
-  { prompt: null, cmd: null,              out: '  "database": ["PostgreSQL", "MongoDB", "Redis"],'  },
-  { prompt: null, cmd: null,              out: '  "ai":       ["LangChain", "Pinecone", "PyTorch"]' },
-  { prompt: null, cmd: null,              out: "}"                          },
-  { prompt: "~", cmd: "git log --oneline -3", out: null                     },
-  { prompt: null, cmd: null,              out: "a3f91d2 feat: AI chat platform v2" },
-  { prompt: null, cmd: null,              out: "b72c8e1 feat: brain tumor CNN model" },
-  { prompt: null, cmd: null,              out: "c01a5f9 feat: medical AI assistant" },
-  { prompt: "~", cmd: "",                 out: null                         }, // cursor line
-];
-
-function HeroTerminal() {
-  const [visibleLines, setVisibleLines] = useState(0);
-
-  useEffect(() => {
-    if (visibleLines >= TERMINAL_LINES.length) return;
-    const t = setTimeout(
-      () => setVisibleLines((v) => v + 1),
-      visibleLines === 0 ? 500 : 130
-    );
-    return () => clearTimeout(t);
-  }, [visibleLines]);
-
-  return (
-    <div
-      className="hidden lg:flex absolute inset-y-0 right-0 w-[50%] items-center justify-center pr-10 pointer-events-none z-10"
-      aria-hidden="true"
-    >
-      <div
-        className="relative w-full max-w-[452px] animate-fade-in"
-        style={{ animationDelay: "0.5s" }}
-      >
-        {/* Main terminal card — glass over the 3D scene */}
-        <div className="terminal-card">
-          {/* Title bar */}
-          <div className="terminal-bar">
-            <span className="terminal-dot bg-[#ff5f57]" />
-            <span className="terminal-dot bg-[#febc2e]" />
-            <span className="terminal-dot bg-[#28c840]" />
-            <span className="ml-3 text-[11px] font-mono text-[#86868b] flex-1 text-center">
-              zaheer@dev:~
-            </span>
-            <Icon icon="lucide:terminal" className="w-3.5 h-3.5 text-[#86868b]" />
-          </div>
-
-          {/* Terminal body */}
-          <div className="p-5 font-mono text-[12.5px] leading-[1.75] min-h-[280px] overflow-hidden">
-            {TERMINAL_LINES.slice(0, visibleLines).map((line, i) => {
-              const isLast = i === visibleLines - 1;
-              const isCursorLine = line.cmd === "" && !line.out;
-
-              if (isCursorLine) {
-                return (
-                  <div key={i} className="flex items-center gap-1.5">
-                    <span className="text-[#86868b]">~</span>
-                    <span className="text-[#174a3b]">$</span>
-                    <span
-                      className="inline-block w-2 h-[14px] bg-[#174a3b] ml-0.5"
-                      style={{ animation: "terminalCursor 1.1s step-end infinite" }}
-                    />
-                  </div>
-                );
-              }
-
-              if (line.prompt && line.cmd !== null) {
-                return (
-                  <div key={i} className="flex gap-1.5">
-                    <span className="text-[#86868b] flex-shrink-0">{line.prompt}</span>
-                    <span className="text-[#174a3b] flex-shrink-0">$</span>
-                    <span className="text-[#1d1d1f] font-medium">{line.cmd}</span>
-                    {isLast && !isCursorLine && (
-                      <span
-                        className="inline-block w-2 h-[14px] bg-[#174a3b] ml-0.5 self-center"
-                        style={{ animation: "terminalCursor 1.1s step-end infinite" }}
-                      />
-                    )}
-                  </div>
-                );
-              }
-
-              if (line.out !== null) {
-                const isJson =
-                  line.out.startsWith('  "') || line.out === "{" || line.out === "}";
-                const isGitHash = /^[a-f0-9]{7} /.test(line.out);
-
-                return (
-                  <div key={i} className="pl-4">
-                    {isJson ? (
-                      <span
-                        className="text-[#0f766e]"
-                        dangerouslySetInnerHTML={{
-                          __html: line.out
-                            .replace(
-                              /"([^"]+)":/g,
-                              '<span style="color:#174a3b">"$1"</span>:'
-                            )
-                            .replace(
-                              /\[([^\]]+)\]/g,
-                              '[<span style="color:#0369a1">$1</span>]'
-                            ),
-                        }}
-                      />
-                    ) : isGitHash ? (
-                      <span className="text-[#b45309]">{line.out}</span>
-                    ) : (
-                      <span className="text-[#4c1d95] font-bold">{line.out}</span>
-                    )}
-                  </div>
-                );
-              }
-
-              return null;
-            })}
-          </div>
-        </div>
-
-        {/* Floating stat cards below terminal */}
-        <div className="mt-4 grid grid-cols-3 gap-3 pointer-events-none">
-          {[
-            { icon: "lucide:layers",     label: "Projects",   value: "10+" },
-            { icon: "lucide:badge-check", label: "Certs",     value: "10+" },
-            { icon: "lucide:clock",      label: "Experience", value: "3yr" },
-          ].map((card, i) => (
-            <div
-              key={card.label}
-              className="glass-panel rounded-2xl p-3.5 text-center animate-fade-in-up"
-              style={{ animationDelay: `${0.9 + i * 0.12}s` }}
-            >
-              <Icon
-                icon={card.icon}
-                className="w-4 h-4 text-[#174a3b] mx-auto mb-1.5"
-              />
-              <p className="text-base font-bold text-[#1d1d1f] leading-none tracking-tight">
-                {card.value}
-              </p>
-              <p className="text-[10px] text-[#86868b] mt-1 uppercase tracking-wider font-semibold">
-                {card.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* ── Main Hero Section ─────────────────────────────────────────────── */
 export default function Home() {
@@ -234,7 +78,7 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] flex flex-col overflow-hidden bg-[#f6f4ec]"
+      className="relative min-h-[100svh] flex flex-col overflow-hidden bg-[#f6f4ec]"
     >
       {/* ── 3D Liquid Glass scene (decorative, aria-labelled) ── */}
       <HeroScene />
@@ -261,11 +105,10 @@ export default function Home() {
         aria-hidden="true"
       />
 
-      {/* Terminal visual — right side */}
-      <HeroTerminal />
-
-      {/* Fixed header */}
-      <Header />
+      {/* Updated profile portrait; single-file image replacement point. */}
+      <div className="hero-portrait" aria-hidden="true">
+        <Image src="/img/me.webp" alt="" fill priority sizes="(max-width: 768px) 0px, 46vw" className="object-contain object-bottom" />
+      </div>
 
       {/* ── Hero content ── */}
       <div className="relative z-10 flex-1 flex items-center">
@@ -328,7 +171,7 @@ export default function Home() {
 
             {/* CTA buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-3 animate-fade-in-up delay-500">
-              <a href="#contact" className="btn-primary">
+              <a href="/contact" className="btn-primary">
                 <Icon icon="lucide:mail" className="w-4 h-4" aria-hidden="true" />
                 Get in Touch
               </a>
@@ -388,8 +231,8 @@ export default function Home() {
       {/* Scroll indicator */}
       <div className="relative z-10 flex justify-center pb-8 animate-fade-in-up delay-700">
         <a
-          href="#about"
-          aria-label="Scroll to About section"
+          href="/work"
+          aria-label="Explore selected work"
           className="flex flex-col items-center gap-1.5 text-[#86868b] hover:text-[#174a3b] transition-colors duration-200 group"
         >
           <div

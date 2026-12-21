@@ -3,269 +3,140 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-/**
- * HeroScene — ambient Liquid-Glass 3D backdrop for the hero.
- *
- * Design notes (iOS 27 Liquid Glass):
- *  - Frosted/ refractive glass objects (transmission material) floating
- *    over a soft lavender gradient — the material *is* the aesthetic.
- *  - Slow, calm motion (Apple: motion conveys calm confidence).
- *  - Respects prefers-reduced-motion → renders a single static frame.
- *  - Pauses offscreen / when the tab is hidden (performance budget).
- *  - Canvas carries role="img" + aria-label (threejs a11y guideline).
- */
+/** Quiet, ambient 3D computer + AI inference visualization for the landing hero. */
 export default function HeroScene() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
+    const root = containerRef.current;
+    if (!root) return;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reducedMotion = motionQuery.matches;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "low-power",
-      });
-    } catch {
-      return; // no WebGL — decorative only, silently skip
-    }
-
-    const canvas = renderer.domElement;
-    canvas.setAttribute("role", "img");
-    canvas.setAttribute(
-      "aria-label",
-      "Decorative 3D animation of floating glass shapes"
-    );
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
-    canvas.style.display = "block";
-    container.appendChild(canvas);
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
+    } catch { return; }
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
-    camera.position.set(0, 0, 7.4);
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+    camera.position.set(0, 0, 8);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const canvas = renderer.domElement;
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText = "display:block;width:100%;height:100%";
+    root.appendChild(canvas);
 
-    /* ── Soft gradient backdrop (what the glass refracts) ───────── */
-    const bgCanvas = document.createElement("canvas");
-    bgCanvas.width = 512;
-    bgCanvas.height = 512;
-    const ctx = bgCanvas.getContext("2d")!;
-    const grad = ctx.createRadialGradient(200, 170, 40, 256, 256, 420);
-    grad.addColorStop(0, "#ffffff");
-    grad.addColorStop(0.45, "#ece9fe");
-    grad.addColorStop(0.8, "#e4edff");
-    grad.addColorStop(1, "#f6f4ec");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 512, 512);
-    // second soft violet blob for depth
-    const grad2 = ctx.createRadialGradient(360, 360, 20, 360, 360, 260);
-    grad2.addColorStop(0, "rgba(196,181,253,0.55)");
-    grad2.addColorStop(1, "rgba(196,181,253,0)");
-    ctx.fillStyle = grad2;
-    ctx.fillRect(0, 0, 512, 512);
-    const bgTexture = new THREE.CanvasTexture(bgCanvas);
-    bgTexture.colorSpace = THREE.SRGBColorSpace;
-    const backdrop = new THREE.Mesh(
-      new THREE.PlaneGeometry(46, 46),
-      new THREE.MeshBasicMaterial({ map: bgTexture, depthWrite: false })
-    );
-    backdrop.position.z = -10;
-    scene.add(backdrop);
-
-    /* ── Lighting ───────────────────────────────────────────────── */
-    scene.add(new THREE.AmbientLight(0xffffff, 1.1));
-    const key = new THREE.DirectionalLight(0xffffff, 1.6);
-    key.position.set(4, 5, 6);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+    const key = new THREE.DirectionalLight(0xffffff, 2.2);
+    key.position.set(3, 5, 7);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xc4b5fd, 1.2);
-    rim.position.set(-5, -2, 3);
-    scene.add(rim);
-    const fill = new THREE.PointLight(0x818cf8, 6, 30);
-    fill.position.set(-3, 3, 4);
-    scene.add(fill);
+    const greenLight = new THREE.PointLight(0x77b49b, 8, 14);
+    greenLight.position.set(-2, 2, 3);
+    scene.add(greenLight);
+    const copperLight = new THREE.PointLight(0xc27e53, 5, 12);
+    copperLight.position.set(3, -2, 2);
+    scene.add(copperLight);
 
-    /* ── Glass materials ────────────────────────────────────────── */
-    const glassViolet = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      transmission: 1,
-      thickness: 1.6,
-      roughness: 0.06,
-      ior: 1.45,
-      clearcoat: 1,
-      clearcoatRoughness: 0.08,
-      attenuationColor: new THREE.Color(0x8b5cf6),
-      attenuationDistance: 3.2,
-      specularIntensity: 1,
-      envMapIntensity: 1,
-    });
-
-    const glassClear = glassViolet.clone();
-    glassClear.attenuationColor = new THREE.Color(0x93c5fd);
-    glassClear.attenuationDistance = 4.5;
-    glassClear.thickness = 0.9;
-
-    /* ── Composition — a calm "glass pebble" system ─────────────── */
-    const group = new THREE.Group();
-    scene.add(group);
-
-    // Main pebble
-    const main = new THREE.Mesh(
-      new THREE.SphereGeometry(1.28, 72, 72),
-      glassViolet
-    );
-    main.scale.set(1, 0.94, 1);
-    group.add(main);
-
-    // Orbit ring
-    const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(2.05, 0.11, 28, 160),
-      glassClear
-    );
-    ring.rotation.x = Math.PI / 2.35;
-    ring.rotation.y = 0.38;
-    group.add(ring);
-
-    // Satellites
-    const satA = new THREE.Mesh(
-      new THREE.SphereGeometry(0.3, 48, 48),
-      glassClear
-    );
-    const satB = new THREE.Mesh(
-      new THREE.SphereGeometry(0.2, 48, 48),
-      glassViolet
-    );
-    group.add(satA, satB);
-
-    /* ── Sizing ─────────────────────────────────────────────────── */
-    let width = 0;
-    let height = 0;
-    const layout = () => {
-      width = container.clientWidth;
-      height = container.clientHeight;
-      if (!width || !height) return;
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-
-      // Desktop: object floats right-of-center (content lives left).
-      // Mobile:  centered, slightly raised, calmer scale.
-      const desktop = width >= 1024;
-      group.position.x = desktop ? 2.35 : 0;
-      group.position.y = desktop ? 0.1 : 1.15;
-      const s = desktop ? 1 : width >= 640 ? 0.78 : 0.62;
-      group.scale.setScalar(s);
-      backdrop.position.x = group.position.x;
-    };
-    layout();
-    const resizeObserver = new ResizeObserver(layout);
-    resizeObserver.observe(container);
-
-    /* ── Interaction — gentle mouse parallax ────────────────────── */
-    const pointer = { x: 0, y: 0 };
-    const target = { x: 0, y: 0 };
-    const onPointer = (e: PointerEvent) => {
-      target.x = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      target.y = (e.clientY / window.innerHeight - 0.5) * 0.35;
-    };
-    if (!reducedMotion) {
-      window.addEventListener("pointermove", onPointer, { passive: true });
+    const frameMaterial = new THREE.MeshStandardMaterial({ color: 0x22352e, metalness: 0.68, roughness: 0.28 });
+    const screenCanvas = document.createElement("canvas");
+    screenCanvas.width = 512; screenCanvas.height = 320;
+    const ctx = screenCanvas.getContext("2d")!;
+    const glow = ctx.createLinearGradient(0, 0, 512, 320);
+    glow.addColorStop(0, "#142b23"); glow.addColorStop(1, "#1c4033");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, 512, 320);
+    // Neural network / inference graph: layered nodes with connected pathways.
+    const layers = [[[52, 160]], [[160, 76], [160, 160], [160, 244]], [[285, 112], [285, 208]], [[390, 160]], [[462, 160]]];
+    const points: Array<[number, number][]> = layers as Array<[number, number][]>;
+    ctx.lineWidth = 1.5;
+    for (let l = 0; l < points.length - 1; l++) for (const a of points[l]) for (const b of points[l + 1]) {
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+      ctx.strokeStyle = "rgba(142,205,174,.21)"; ctx.stroke();
     }
+    for (const layer of points) for (const [x, y] of layer) {
+      ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#a6d7b6"; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(166,215,182,.24)"; ctx.lineWidth = 1; ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(221,235,221,.8)";
+    ctx.font = "12px monospace"; ctx.fillText("MODEL / INFERENCE", 24, 29);
+    ctx.fillStyle = "#9bc9a8"; ctx.fillText("NEURAL NETWORK  ·  ACTIVE", 24, 296);
+    const screenTexture = new THREE.CanvasTexture(screenCanvas);
+    screenTexture.colorSpace = THREE.SRGBColorSpace;
+    const screenMaterial = new THREE.MeshBasicMaterial({ map: screenTexture });
 
-    /* ── Visibility gating ──────────────────────────────────────── */
-    let inView = true;
-    let pageVisible = document.visibilityState === "visible";
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-      },
-      { threshold: 0.01 }
-    );
-    io.observe(container);
-    const onVisibility = () => {
-      pageVisible = document.visibilityState === "visible";
+    const computer = new THREE.Group(); scene.add(computer);
+    const monitor = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.8, 0.22), frameMaterial);
+    monitor.position.y = 0.72; computer.add(monitor);
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(4.13, 2.5), screenMaterial);
+    screen.position.set(0, 0.72, 0.116); computer.add(screen);
+    const chin = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.16, 0.025), frameMaterial);
+    chin.position.set(0, -0.61, 0.125); computer.add(chin);
+    const stand = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.76, 0.18), frameMaterial);
+    stand.position.set(0, -1.12, -0.02); computer.add(stand);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.12, 0.68), frameMaterial);
+    base.position.set(0, -1.53, 0.02); computer.add(base);
+    const keyboard = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.1, 0.7), frameMaterial);
+    keyboard.position.set(0, -1.74, 0.52); computer.add(keyboard);
+
+    // A few small data packets orbit the display; never a decorative blob.
+    const packetMat = new THREE.MeshBasicMaterial({ color: 0xa7cfaa });
+    const packets = [0, 1, 2, 3].map((_, i) => {
+      const node = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), packetMat);
+      node.position.set(-2.45 + i * 1.62, 2.12 + (i % 2) * 0.2, -0.2);
+      scene.add(node); return node;
+    });
+    const packetY = packets.map((packet) => packet.position.y);
+    const signal = new THREE.Mesh(new THREE.TorusGeometry(2.68, 0.012, 6, 100), new THREE.MeshBasicMaterial({ color: 0x8ab29a, transparent: true, opacity: 0.32 }));
+    signal.rotation.x = Math.PI / 2.8; signal.position.z = -0.7; scene.add(signal);
+
+    let visible = true, pageVisible = document.visibilityState === "visible", disposed = false, raf = 0;
+    const resize = () => {
+      const width = root.clientWidth, height = root.clientHeight;
+      if (!width || !height) return;
+      renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix();
+      const small = width < 768;
+      computer.scale.setScalar(small ? 0.73 : width < 1024 ? 0.84 : 1);
+      computer.position.set(small ? 0.7 : 1.45, small ? -0.12 : 0, 0);
+      signal.scale.setScalar(small ? 0.72 : 1);
     };
+    const observer = new ResizeObserver(resize); observer.observe(root); resize();
+    const visibilityObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.01 });
+    visibilityObserver.observe(root);
+    const onVisibility = () => { pageVisible = document.visibilityState === "visible"; };
+    const onMotion = (event: MediaQueryListEvent) => { reducedMotion = event.matches; if (reducedMotion) draw(); else raf = requestAnimationFrame(tick); };
     document.addEventListener("visibilitychange", onVisibility);
-
-    /* ── Render loop ────────────────────────────────────────────── */
+    motionQuery.addEventListener("change", onMotion);
     const clock = new THREE.Clock();
-    let raf = 0;
-    let disposed = false;
-
-    const renderFrame = () => {
-      const t = clock.getElapsedTime();
-
-      // Idle motion — slow and calm
-      main.position.y = Math.sin(t * 0.55) * 0.14;
-      main.rotation.y = t * 0.1;
-      ring.rotation.z = t * 0.14;
-      satA.position.set(
-        Math.cos(t * 0.42) * 2.6,
-        Math.sin(t * 0.42) * 0.85,
-        Math.sin(t * 0.42) * 1.5
-      );
-      satB.position.set(
-        Math.cos(-t * 0.55 + 2.2) * 2.15,
-        Math.sin(-t * 0.55 + 2.2) * 0.7,
-        Math.cos(t * 0.55 + 2.2) * 1.35
-      );
-
-      // Parallax lerp
-      pointer.x += (target.x - pointer.x) * 0.04;
-      pointer.y += (target.y - pointer.y) * 0.04;
-      group.rotation.y = pointer.x;
-      group.rotation.x = pointer.y;
-
+    const draw = () => {
+      const t = reducedMotion ? 0 : clock.getElapsedTime();
+      computer.rotation.y = Math.sin(t * 0.2) * 0.055;
+      computer.position.y = (root.clientWidth < 768 ? -0.12 : 0) + Math.sin(t * 0.7) * 0.035;
+      signal.rotation.z = t * 0.08;
+      packets.forEach((packet, i) => { packet.position.y = packetY[i] + Math.sin(t * 1.1 + i) * 0.08; });
       renderer.render(scene, camera);
     };
-
-    const loop = () => {
+    function tick() {
       if (disposed) return;
-      if (inView && pageVisible) renderFrame();
-      raf = requestAnimationFrame(loop);
-    };
-
-    if (reducedMotion) {
-      renderFrame(); // single static frame
-    } else {
-      raf = requestAnimationFrame(loop);
+      if (visible && pageVisible) draw();
+      if (!reducedMotion) raf = requestAnimationFrame(tick);
     }
-
-    /* ── Cleanup ────────────────────────────────────────────────── */
+    if (reducedMotion) draw(); else raf = requestAnimationFrame(tick);
     return () => {
-      disposed = true;
-      cancelAnimationFrame(raf);
-      resizeObserver.disconnect();
-      io.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("pointermove", onPointer);
-      scene.traverse((obj) => {
-        const mesh = obj as THREE.Mesh;
-        if (mesh.geometry) mesh.geometry.dispose();
-        const mat = mesh.material as THREE.Material | THREE.Material[];
-        if (Array.isArray(mat)) mat.forEach((m) => m.dispose());
-        else if (mat) mat.dispose();
+      disposed = true; cancelAnimationFrame(raf); observer.disconnect(); visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility); motionQuery.removeEventListener("change", onMotion);
+      scene.traverse((object) => {
+        if (object instanceof THREE.Mesh) {
+          object.geometry.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach((material) => material.dispose());
+        }
       });
-      bgTexture.dispose();
-      renderer.dispose();
-      if (canvas.parentElement === container) container.removeChild(canvas);
+      screenTexture.dispose(); renderer.dispose(); root.removeChild(canvas);
     };
   }, []);
 
-  return (
-    <div
-      ref={containerRef}
-      aria-hidden="false"
-      className="absolute inset-0 z-0 pointer-events-none opacity-55 lg:opacity-100"
-    />
-  );
+  return <div ref={containerRef} className="hero-computer-scene" aria-hidden="true" />;
 }
