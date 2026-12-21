@@ -15,21 +15,21 @@ interface FormErrors {
 const CONTACT_INFO = [
   {
     id: "contact-email",
-    icon: "ic:outline-email",
+    icon: "lucide:mail",
     label: "Email",
     value: User.contact.email,
     href: `mailto:${User.contact.email}`,
   },
   {
     id: "contact-phone",
-    icon: "tabler:phone",
+    icon: "lucide:phone",
     label: "Phone",
     value: User.contact.phone,
-    href: `tel:${User.contact.phone}`,
+    href: `tel:${User.contact.phone.replace(/\s+/g, "")}`,
   },
   {
     id: "contact-location",
-    icon: "tdesign:location",
+    icon: "lucide:map-pin",
     label: "Location",
     value: User.location,
     href: undefined,
@@ -42,14 +42,14 @@ const SOCIAL_LINKS = [
     icon: "lucide:github",
     href: User.social.github.url,
     label: "GitHub",
-    hoverClass: "hover:text-[#F8FAFC] hover:border-white/25",
+    hoverClass: "hover:text-[#1d1d1f] hover:border-black/20",
   },
   {
     id: "contact-linkedin",
-    icon: "meteor-icons:linkedin",
+    icon: "lucide:linkedin",
     href: User.social.linkedin,
     label: "LinkedIn",
-    hoverClass: "hover:text-[#60A5FA] hover:border-blue-500/35",
+    hoverClass: "hover:text-[#0a66c2] hover:border-[#0a66c2]/35",
   },
 ];
 
@@ -121,15 +121,11 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-20 sm:py-24 bg-[#faf8ff] dark:bg-[#07060f] overflow-hidden"
+      className="relative py-[var(--section-y)] bg-white overflow-hidden"
     >
       {/* Accent */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-violet-900/5 to-transparent dark:block hidden"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-0 right-0 w-96 h-96 bg-violet-600/6 rounded-full blur-[130px] pointer-events-none"
+        className="aurora bottom-0 right-[-4%] w-96 h-96 bg-[#bfdbfe]/45"
         aria-hidden="true"
       />
 
@@ -137,43 +133,51 @@ export default function Contact() {
         {/* Section header */}
         <div>
           <p className="section-label">Let&apos;s talk</p>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-[#1e1b4b] dark:text-[#f1f5f9] tracking-tight">
-            Get In{" "}
-            <span className="gradient-text">Touch</span>
+          <h2 className="text-headline text-[#1d1d1f]">
+            Get In <span className="gradient-text">Touch</span>
           </h2>
         </div>
 
         {/* Two-column layout */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-start">
-
           {/* ── Left: Info panel ──────────────────────────── */}
           <div className="lg:col-span-2 space-y-8">
-            <p className="text-[#475569] dark:text-[#64748B] leading-relaxed">
+            <p className="text-[#5f5f63] text-body">
               Have a project in mind, want to collaborate, or just want to say
-              hello? My inbox is always open — I&apos;ll get back to you as soon as I can.
+              hello? My inbox is always open — I&apos;ll get back to you as soon
+              as I can.
             </p>
 
-            {/* Contact details */}
-            <div className="space-y-5">
-              {CONTACT_INFO.map((item) => (
-                <div key={item.id} className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                    <Icon icon={item.icon} className="w-4.5 h-4.5 text-indigo-400" />
+            {/* Contact details — iOS grouped list */}
+            <div className="rounded-[20px] border border-black/[0.06] bg-[#f5f5f7] overflow-hidden">
+              {CONTACT_INFO.map((item, i) => (
+                <div
+                  key={item.id}
+                  className={`flex items-start gap-4 px-5 py-4 ${
+                    i > 0 ? "border-t border-black/[0.06]" : ""
+                  }`}
+                >
+                  <div className="flex-shrink-0 w-9 h-9 rounded-full bg-white border border-black/[0.06] shadow-sm flex items-center justify-center">
+                    <Icon
+                      icon={item.icon}
+                      className="w-4 h-4 text-[#6d28d9]"
+                      aria-hidden="true"
+                    />
                   </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-1">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#86868b] mb-0.5">
                       {item.label}
                     </p>
                     {item.href ? (
                       <a
                         id={item.id}
                         href={item.href}
-                        className="text-sm text-[#0F172A] dark:text-[#CBD5E1] hover:text-indigo-500 dark:hover:text-[#818CF8] transition-colors duration-200 break-all"
+                        className="text-sm text-[#1d1d1f] font-medium hover:text-[#6d28d9] transition-colors duration-200 break-all cursor-pointer"
                       >
                         {item.value}
                       </a>
                     ) : (
-                      <p className="text-sm text-[#0F172A] dark:text-[#CBD5E1]">
+                      <p className="text-sm text-[#1d1d1f] font-medium">
                         {item.value}
                       </p>
                     )}
@@ -184,7 +188,7 @@ export default function Contact() {
 
             {/* Social links */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#86868b] mb-4">
                 Connect with me
               </p>
               <div className="flex gap-3">
@@ -196,7 +200,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={link.label}
-                    className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-white/8 dark:border-white/8 border-[#E2E8F0] bg-transparent text-[#64748B] transition-all duration-200 text-sm font-medium ${link.hoverClass}`}
+                    className={`inline-flex items-center gap-2.5 px-5 py-3 rounded-full border border-black/[0.08] bg-white text-[#5f5f63] shadow-sm transition-all duration-200 text-sm font-medium min-h-11 cursor-pointer ${link.hoverClass} hover:shadow-md hover:-translate-y-0.5`}
                   >
                     <Icon icon={link.icon} className="w-4 h-4" />
                     {link.label}
@@ -208,8 +212,8 @@ export default function Contact() {
 
           {/* ── Right: Contact form ───────────────────────── */}
           <div className="lg:col-span-3">
-            <div className="card-surface p-7 sm:p-8 rounded-2xl">
-              <h3 className="text-xl font-bold font-display text-[#0F172A] dark:text-[#F8FAFC] mb-6">
+            <div className="card-surface p-7 sm:p-8 rounded-[22px]">
+              <h3 className="text-xl font-bold text-[#1d1d1f] tracking-tight mb-6">
                 Send me a message
               </h3>
 
@@ -224,13 +228,20 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2"
+                    className="block text-[13px] font-semibold text-[#3a3a3c] mb-2"
                   >
                     Your Name
                   </label>
                   {errors.nameError && (
-                    <p role="alert" className="text-red-400 text-xs mb-1.5 flex items-center gap-1">
-                      <Icon icon="lucide:alert-circle" className="w-3 h-3" />
+                    <p
+                      role="alert"
+                      className="text-[#b91c1c] text-xs mb-1.5 flex items-center gap-1"
+                    >
+                      <Icon
+                        icon="lucide:alert-circle"
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
                       This field is required
                     </p>
                   )}
@@ -247,7 +258,6 @@ export default function Contact() {
                     autoComplete="name"
                     className={`form-input ${errors.nameError ? "error" : ""}`}
                     aria-invalid={errors.nameError}
-                    aria-describedby={errors.nameError ? "name-error" : undefined}
                   />
                 </div>
 
@@ -255,13 +265,20 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-email-input"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2"
+                    className="block text-[13px] font-semibold text-[#3a3a3c] mb-2"
                   >
                     Your Email
                   </label>
                   {errors.emailError && (
-                    <p role="alert" className="text-red-400 text-xs mb-1.5 flex items-center gap-1">
-                      <Icon icon="lucide:alert-circle" className="w-3 h-3" />
+                    <p
+                      role="alert"
+                      className="text-[#b91c1c] text-xs mb-1.5 flex items-center gap-1"
+                    >
+                      <Icon
+                        icon="lucide:alert-circle"
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
                       {errors.emailErrorMessage}
                     </p>
                   )}
@@ -272,7 +289,11 @@ export default function Contact() {
                     onChange={(e) => {
                       setEmail(e.target.value);
                       if (errors.emailError)
-                        setErrors((p) => ({ ...p, emailError: false }));
+                        setErrors((p) => ({
+                          ...p,
+                          emailError: false,
+                          emailErrorMessage: "",
+                        }));
                     }}
                     placeholder="john@example.com"
                     autoComplete="email"
@@ -285,13 +306,20 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2"
+                    className="block text-[13px] font-semibold text-[#3a3a3c] mb-2"
                   >
                     Your Message
                   </label>
                   {errors.messageError && (
-                    <p role="alert" className="text-red-400 text-xs mb-1.5 flex items-center gap-1">
-                      <Icon icon="lucide:alert-circle" className="w-3 h-3" />
+                    <p
+                      role="alert"
+                      className="text-[#b91c1c] text-xs mb-1.5 flex items-center gap-1"
+                    >
+                      <Icon
+                        icon="lucide:alert-circle"
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      />
                       This field is required
                     </p>
                   )}
@@ -305,7 +333,9 @@ export default function Contact() {
                     }}
                     placeholder={`Hello ${userFirstName}, I'd love to discuss a project with you...`}
                     rows={5}
-                    className={`form-input resize-none ${errors.messageError ? "error" : ""}`}
+                    className={`form-input resize-none ${
+                      errors.messageError ? "error" : ""
+                    }`}
                     aria-invalid={errors.messageError}
                   />
                 </div>
@@ -315,7 +345,7 @@ export default function Contact() {
                   type="submit"
                   id="contact-submit"
                   disabled={isSubmitting}
-                  className="w-full btn-primary disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+                  className="w-full btn-primary"
                   aria-disabled={isSubmitting}
                 >
                   {isSubmitting ? (
@@ -329,7 +359,11 @@ export default function Contact() {
                     </>
                   ) : (
                     <>
-                      <Icon icon="lucide:send" className="w-4 h-4" aria-hidden="true" />
+                      <Icon
+                        icon="lucide:send"
+                        className="w-4 h-4"
+                        aria-hidden="true"
+                      />
                       Send Message
                     </>
                   )}

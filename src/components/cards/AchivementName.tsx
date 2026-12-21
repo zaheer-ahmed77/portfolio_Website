@@ -24,15 +24,15 @@ export default function AchivementName({
   return (
     <button
       onClick={() => setCurrentId(achievement.id)}
-      className={`w-full text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
+      className={`w-full text-left p-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
         isActive
-          ? "bg-indigo-500/10 border-indigo-500/30 text-[#F8FAFC]"
-          : "bg-transparent border-white/6 text-[#94A3B8] hover:bg-white/3 hover:border-white/12"
+          ? "bg-[#6d28d9]/8 border-[#6d28d9]/30 text-[#1d1d1f]"
+          : "bg-white border-black/[0.07] text-[#5f5f63] hover:bg-[#f5f5f7] hover:border-black/[0.12]"
       }`}
       aria-pressed={isActive}
     >
       <p className="text-sm font-semibold leading-snug">{achievement.name}</p>
-      <p className="mt-0.5 text-xs text-[#64748B]">{achievement.place}</p>
+      <p className="mt-0.5 text-xs text-[#86868b]">{achievement.place}</p>
     </button>
   );
 }

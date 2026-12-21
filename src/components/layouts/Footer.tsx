@@ -11,20 +11,20 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#030608] dark:bg-[#030608] border-t border-white/5">
+    <footer className="bg-[#f5f5f7] border-t border-black/[0.07]">
       <div className="max-w-7xl mx-auto px-6 md:px-10 py-12">
         {/* Top row */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 pb-8 border-b border-white/5">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8 pb-8 border-b border-black/[0.07]">
           {/* Brand */}
           <a
             href="#home"
             className="flex items-center gap-2.5 group"
             aria-label="Scroll to top"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center font-bold text-xs text-white font-display tracking-tight shadow-lg shadow-violet-600/20 group-hover:shadow-violet-600/35 transition-shadow duration-300 select-none">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6d28d9] to-[#4f46e5] flex items-center justify-center font-bold text-[11px] text-white tracking-tight shadow-[0_4px_12px_-2px_rgba(109,40,217,0.4)] group-hover:shadow-[0_6px_16px_-2px_rgba(109,40,217,0.55)] transition-shadow duration-300 select-none">
               ZA
-            </div>
-            <span className="text-sm font-semibold text-[#94A3B8]">
+            </span>
+            <span className="text-sm font-semibold text-[#1d1d1f] tracking-tight">
               {User.name}
             </span>
           </a>
@@ -36,7 +36,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-sm text-[#475569] hover:text-[#94A3B8] transition-colors duration-200"
+                    className="text-sm text-[#5f5f63] hover:text-[#1d1d1f] transition-colors duration-200 cursor-pointer"
                   >
                     {link.name}
                   </a>
@@ -49,18 +49,20 @@ export default function Footer() {
           <a
             href="#home"
             aria-label="Back to top"
-            className="flex items-center justify-center w-9 h-9 rounded-lg border border-white/8 text-[#475569] hover:text-[#818CF8] hover:border-indigo-500/30 transition-all duration-200 self-start sm:self-auto flex-shrink-0"
+            className="flex items-center justify-center w-11 h-11 rounded-full border border-black/[0.08] bg-white text-[#5f5f63] hover:text-[#6d28d9] hover:border-[#6d28d9]/30 shadow-sm transition-all duration-200 self-start sm:self-auto cursor-pointer"
           >
             <Icon icon="lucide:arrow-up" className="w-4 h-4" />
           </a>
         </div>
 
         {/* Bottom row */}
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#334155]">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#86868b]">
           <p>
             &copy; {new Date().getFullYear()} {User.name}. Built with Next.js.
           </p>
-          <p className="hidden sm:block">{User.title} — {User.location}</p>
+          <p className="hidden sm:block">
+            {User.title} — {User.location}
+          </p>
         </div>
       </div>
     </footer>

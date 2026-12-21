@@ -69,10 +69,18 @@ const CURATED_PROJECTS: Repo[] = [
     name: "NeuroMed",
     html_url: "https://github.com/zaheer-ahmed77/NeuroMed",
     description:
-      "Clinical-grade multimodal AI platform for brain tumor detection & explainable diagnostics (React, FastAPI, EfficientNetV2-S, Grad-CAM XAI).",
-    topics: ["react", "python", "fastapi", "efficientnetv2-s", "explainable-ai"],
+      "Architected a clinical-grade multimodal AI system for brain tumor diagnostics: 4-class MRI classification with a Swin Transformer, calibrated clinical symptom evaluation, Grad-CAM heatmaps, SHAP attribution, and late probability fusion — shipped with a React/FastAPI dashboard and automated PDF medical reporting.",
+    topics: [
+      "react",
+      "python",
+      "fastapi",
+      "swin-transformer",
+      "grad-cam",
+      "shap",
+      "explainable-ai",
+    ],
     fork: false,
-    created_at: "2026-10-10T15:43:42Z",
+    created_at: "2026-01-01T00:00:00Z",
     updated_at: new Date().toISOString(),
     full_name: "zaheer-ahmed77/NeuroMed",
     homepage: "https://neuromedpk.app",
@@ -123,12 +131,11 @@ async function getProjects(): Promise<Repo[]> {
       byFullName.delete(curated.full_name.toLowerCase());
       return {
         ...curated,
+        // Links always follow the live repo (renames stay valid);
+        // site copy (description/topics/dates) stays CV-curated.
         html_url: live.html_url || curated.html_url,
-        description: live.description || curated.description,
-        topics: live.topics?.length ? live.topics : curated.topics,
-        created_at: live.created_at || curated.created_at,
-        updated_at: live.updated_at || curated.updated_at,
         homepage: live.homepage || curated.homepage,
+        updated_at: live.updated_at || curated.updated_at,
       };
     });
 
@@ -158,11 +165,11 @@ export default async function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-20 sm:py-24 bg-[#faf8ff] dark:bg-[#07060f] overflow-hidden"
+      className="relative py-[var(--section-y)] bg-white overflow-hidden"
     >
       {/* Accent */}
       <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[500px] bg-violet-600/4 rounded-full blur-[200px] pointer-events-none"
+        className="aurora top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-[500px] bg-[#ddd6fe]/40"
         aria-hidden="true"
       />
 
@@ -170,11 +177,10 @@ export default async function Projects() {
         <ScrollReveal>
           <div className="reveal">
             <p className="section-label">What I&apos;ve built</p>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight">
-              Featured{" "}
-              <span className="gradient-text">Projects</span>
+            <h2 className="text-headline text-[#1d1d1f]">
+              Featured <span className="gradient-text">Projects</span>
             </h2>
-            <p className="mt-4 text-[#64748B] dark:text-[#64748B] max-w-lg text-sm leading-relaxed">
+            <p className="mt-4 text-[#5f5f63] max-w-lg text-body-sm">
               A selection of projects showcasing my range — from AI platforms to
               medical intelligence systems.
             </p>

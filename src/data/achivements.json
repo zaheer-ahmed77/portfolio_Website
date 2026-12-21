@@ -1,11 +1,11 @@
 [
     {
       "id": 1,
-      "time": "Dec 2022 – Dec 2026",
-      "name": "Bachelor’s in Software Engineering",
-      "place": "Mehran University of Engineering and Technology — Jamshoro, Pakistan",
+      "time": "Dec 2022 – Nov 2026",
+      "name": "B.E. in Software Engineering",
+      "place": "Mehran University of Engineering & Technology — Jamshoro, Pakistan",
       "url": "https://www.muet.edu.pk/",
-      "shortDesc": "Core subjects included Software Engineering, Web Technologies, Database Architecture, AI, and Systems Design.",
+      "shortDesc": "Core coursework covered Software Engineering, Web Technologies, Database Architecture, AI, and Systems Design.",
       "KeyAchievement": [
         "Designed and deployed various real-time systems and web applications as part of academic projects.",
         "Acquired strong foundational knowledge in DSA, complex system design, and industry-standard software development lifecycles."
@@ -13,45 +13,99 @@
     },
     {
       "id": 2,
+      "time": "Oct 2026",
+      "name": "3rd Place Among 50+ Teams — Hacktoberfest Hackathon",
+      "place": "National Hackathon",
+      "url": "",
+      "shortDesc": "Secured 3rd position out of 50+ competing teams in a national-level hackathon.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 3,
+      "time": "2026",
+      "name": "Top Performer — Pak Angels Gen AI Program",
+      "place": "ASPIRE Pakistan",
+      "url": "",
+      "shortDesc": "Recognized as a Top Performer in the Pak Angels Generative AI Program.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 4,
+      "time": "2026",
+      "name": "Mobile Application Development (Android)",
+      "place": "NAVTTC / PM's Youth Skills Development Program",
+      "url": "",
+      "shortDesc": "Certified training in native Android application development under the national skills initiative.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 5,
       "time": "Dec 2025",
-      "name": "Meta Full-Stack Developer Frontend and Backend from Scratch",
-      "place": "Coursera",
+      "name": "Meta Full-Stack Developer: Front-End & Back-End from Scratch",
+      "place": "Coursera — Meta",
       "url": "",
       "shortDesc": "An intensive certification program covering modern frontend frameworks and scalable backend integrations.",
       "KeyAchievement": []
     },
     {
-      "id": 3,
+      "id": 6,
+      "time": "2025",
+      "name": "AWS Cloud Quest: Cloud Practitioner & Essentials",
+      "place": "Amazon Web Services",
+      "url": "",
+      "shortDesc": "Hands-on cloud practitioner training covering core AWS services, architecture, and billing concepts.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 7,
       "time": "Oct 2025",
-      "name": "Pak Angels’ PEC Generative AI Training Course - Top Performer Certificate",
+      "name": "Pak Angels' PEC Generative AI Training Course — Top Performer Certificate",
       "place": "Pakistan Engineering Council",
       "url": "",
       "shortDesc": "Recognized as a Top Performer during an advanced Generative AI workshop.",
       "KeyAchievement": []
     },
     {
-      "id": 4,
+      "id": 8,
+      "time": "2025",
+      "name": "Certified Cybersecurity Educator Professional (CCEP)",
+      "place": "Red Team Leaders",
+      "url": "",
+      "shortDesc": "Professional certification in cybersecurity education, defensive fundamentals, and secure practices.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 9,
+      "time": "2025",
+      "name": "Fundamentals of Machine Learning for Software Engineers",
+      "place": "Educative",
+      "url": "",
+      "shortDesc": "Applied machine learning foundations tailored to production software engineering workflows.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 10,
+      "time": "2025",
+      "name": "Google AI Essentials & Prompting Essentials",
+      "place": "Coursera — Google",
+      "url": "",
+      "shortDesc": "Explored core Artificial Intelligence paradigms, modern AI tools, and effective prompt engineering techniques.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 11,
       "time": "Aug 2025",
-      "name": "Agile Project Management – Certification",
+      "name": "Agile Project Management — Certification",
       "place": "HP Foundation",
       "url": "",
       "shortDesc": "Certified in implementing Agile frameworks and iterative project management strategies.",
       "KeyAchievement": []
     },
     {
-      "id": 5,
-      "time": "2025",
-      "name": "Google AI Essentials",
-      "place": "Coursera",
-      "url": "",
-      "shortDesc": "Explored core Artificial Intelligence paradigms and modern AI tools developed by Google.",
-      "KeyAchievement": []
-    },
-    {
-      "id": 6,
+      "id": 12,
       "time": "Jul 2023",
-      "name": "Web Development Course",
-      "place": "NFTP",
+      "name": "Web Development Course — NFTP",
+      "place": "National Freelance Training Program",
       "url": "https://nftp.pitb.gov.pk/",
       "shortDesc": "Mastered the fundamentals of web programming.",
       "KeyAchievement": [
@@ -59,5 +113,23 @@
         "Developed a clear understanding of server-side operations and RESTful API development.",
         "Learned relational database management and optimized data structuring using MySQL."
       ]
+    },
+    {
+      "id": 13,
+      "time": "2022 – 2026",
+      "name": "Cricket Team Captain",
+      "place": "MUET Jamshoro",
+      "url": "",
+      "shortDesc": "Led the university cricket team, fostering leadership, discipline, and team coordination.",
+      "KeyAchievement": []
+    },
+    {
+      "id": 14,
+      "time": "2022 – 2026",
+      "name": "Hackathon Participant",
+      "place": "AWS Student Builder Group — MUET",
+      "url": "",
+      "shortDesc": "Participated in hackathons with the AWS Student Builder Group, building under pressure with cross-functional teams.",
+      "KeyAchievement": []
     }
 ]

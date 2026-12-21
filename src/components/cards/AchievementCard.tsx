@@ -14,54 +14,57 @@ interface Props {
 }
 
 /**
- * AchievementCard — now used as a legacy export.
+ * AchievementCard — legacy export.
  * The main rendering is handled inline in Achievements.tsx timeline.
  * Kept for backward compatibility.
  */
 export default function AchievementCard({ achievement }: Props) {
   return (
     <div className="space-y-3">
-      <div className="flex items-center gap-2 text-sm text-[#64748B]">
-        <Icon icon="uil:calender" className="w-4 h-4 flex-shrink-0" />
+      <div className="flex items-center gap-2 text-sm text-[#5f5f63]">
+        <Icon
+          icon="lucide:calendar"
+          className="w-4 h-4 flex-shrink-0"
+          aria-hidden="true"
+        />
         <span>{achievement.time}</span>
       </div>
-      <h3 className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-        {achievement.name}
-      </h3>
+      <h3 className="text-xl font-bold text-[#1d1d1f]">{achievement.name}</h3>
       {achievement.url ? (
         <a
           href={achievement.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1 text-sm text-[#64748B] hover:text-[#818CF8] transition-colors"
+          className="group inline-flex items-center gap-1 text-sm text-[#5f5f63] hover:text-[#6d28d9] transition-colors cursor-pointer"
         >
           {achievement.place}
           <Icon
-            icon="heroicons:arrow-up-right-16-solid"
+            icon="lucide:arrow-up-right"
             className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
           />
         </a>
       ) : (
-        <p className="text-sm text-[#64748B]">{achievement.place}</p>
+        <p className="text-sm text-[#5f5f63]">{achievement.place}</p>
       )}
       {achievement.shortDesc && (
         <p
-          className="text-sm leading-relaxed text-[#475569] dark:text-[#64748B]"
+          className="text-sm leading-relaxed text-[#5f5f63]"
           dangerouslySetInnerHTML={{ __html: achievement.shortDesc }}
         />
       )}
       {achievement.KeyAchievement.length > 0 && (
         <>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#86868b]">
             Key Achievements
           </p>
           <ul className="space-y-1.5">
             {achievement.KeyAchievement.map((item, i) => (
               <li
                 key={i}
-                className="flex items-start gap-2 text-sm text-[#475569] dark:text-[#64748B]"
+                className="flex items-start gap-2.5 text-sm text-[#5f5f63]"
               >
-                <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-indigo-500/70" />
+                <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-[#6d28d9]/60" />
                 {item}
               </li>
             ))}

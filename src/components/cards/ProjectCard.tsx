@@ -70,6 +70,50 @@ function formatTechName(tech: string): string {
     .join(" ");
 }
 
+/* ── Shared bits ────────────────────────────────────────────────── */
+function DatePill({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#6d28d9]/8 text-[#5b21b6] border border-[#6d28d9]/15 leading-none">
+      {label}
+    </span>
+  );
+}
+
+function CardActions({
+  project,
+  size = "sm",
+}: {
+  project: ProjectData;
+  size?: "sm" | "md";
+}) {
+  const pad = size === "md" ? "p-2" : "p-1.5";
+  const icon = size === "md" ? "w-4 h-4" : "w-3.5 h-3.5";
+  return (
+    <div className="flex items-center gap-1.5">
+      {project.homepage && (
+        <a
+          href={project.homepage}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit live site for ${project.name}`}
+          className={`${pad} rounded-full text-[#5f5f63] hover:text-[#6d28d9] hover:bg-[#6d28d9]/8 transition-all duration-200 min-w-11 min-h-11 flex items-center justify-center cursor-pointer`}
+        >
+          <Icon icon="lucide:external-link" className={icon} />
+        </a>
+      )}
+      <a
+        href={project.html_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View ${project.name} on GitHub`}
+        className={`${pad} rounded-full text-[#5f5f63] hover:text-[#1d1d1f] hover:bg-black/5 transition-all duration-200 min-w-11 min-h-11 flex items-center justify-center cursor-pointer`}
+      >
+        <Icon icon="lucide:github" className={icon} />
+      </a>
+    </div>
+  );
+}
+
 /* ── Card ───────────────────────────────────────────────────────── */
 export default function ProjectCard({ project, featured = false }: Props) {
   /*
@@ -91,70 +135,48 @@ export default function ProjectCard({ project, featured = false }: Props) {
   if (featured) {
     /* ── Featured (full-width, 2-col on md+) ── */
     return (
-      <article className="group relative card-surface overflow-hidden rounded-2xl">
+      <article className="group relative card-surface overflow-hidden rounded-[22px] hover:-translate-y-1">
         <div className="grid grid-cols-1 md:grid-cols-2 min-h-[320px]">
           {/* Image */}
-          <div className="relative h-56 md:h-auto overflow-hidden bg-[#0c0a1e]">
+          <div className="relative h-56 md:h-auto overflow-hidden bg-[#f5f5f7]">
             <ProjectImage
               src={imageUrl}
               alt={`Screenshot of ${project.name}`}
               projectName={project.name}
               topics={project.topics}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0c0a1e]/60 md:block hidden" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a1e]/80 to-transparent md:hidden" />
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-white/0 md:block hidden" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent md:hidden" />
           </div>
 
           {/* Content */}
           <div className="flex flex-col justify-center p-7 sm:p-10 gap-4">
             {/* Meta */}
             <div className="flex items-center justify-between gap-3">
-              <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-400 dark:text-violet-400 border border-violet-500/20 dark:border-violet-500/20">
-                {dateLabel}
-              </span>
-              <div className="flex items-center gap-2">
-                {project.homepage && (
-                  <a
-                    href={project.homepage}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Visit live site for ${project.name}`}
-                    className="p-1.5 rounded-lg text-[#64748B] hover:text-[#60A5FA] hover:bg-blue-500/8 transition-all duration-200"
-                  >
-                    <Icon icon="lucide:external-link" className="w-4 h-4" />
-                  </a>
-                )}
-                <a
-                  href={project.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${project.name} on GitHub`}
-                  className="p-1.5 rounded-lg text-[#64748B] hover:text-[#F8FAFC] hover:bg-white/5 transition-all duration-200"
-                >
-                  <Icon icon="lucide:github" className="w-4 h-4" />
-                </a>
-              </div>
+              <DatePill label={dateLabel} />
+              <CardActions project={project} size="md" />
             </div>
 
             {/* Title */}
-            <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#1e1b4b] dark:text-[#f1f5f9] leading-tight">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#1d1d1f] leading-tight tracking-tight">
               <Link
                 href={href}
                 target="_blank"
-                className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors duration-200 after:absolute after:inset-0 after:z-10"
+                className="hover:text-[#6d28d9] transition-colors duration-200 after:absolute after:inset-0 after:z-10 cursor-pointer"
               >
                 {formatTechName(project.name)}
               </Link>
               <Icon
-                icon="heroicons:arrow-up-right-16-solid"
-                className="inline-block ml-2 text-violet-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                icon="lucide:arrow-up-right"
+                className="inline-block ml-2 text-[#6d28d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 width="20"
                 height="20"
+                aria-hidden="true"
               />
             </h3>
 
             {/* Description */}
-            <p className="text-sm leading-relaxed text-[#475569] dark:text-[#64748B] line-clamp-4">
+            <p className="text-body-sm leading-relaxed text-[#5f5f63] line-clamp-4">
               {project.description}
             </p>
 
@@ -163,7 +185,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
               {visibleTopics.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-violet-100 dark:bg-[#100d2a] border border-violet-200 dark:border-violet-900/30 text-violet-700 dark:text-violet-300"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] border border-black/[0.06] text-[#3a3a3c]"
                 >
                   {formatTechName(tech)}
                 </span>
@@ -177,68 +199,46 @@ export default function ProjectCard({ project, featured = false }: Props) {
 
   /* ── Standard card ── */
   return (
-    <article className="group relative card-surface overflow-hidden rounded-2xl flex flex-col h-full">
+    <article className="group relative card-surface overflow-hidden rounded-[22px] flex flex-col h-full hover:-translate-y-1">
       {/* Image */}
-      <div className="relative h-44 overflow-hidden bg-[#0c0a1e] flex-shrink-0">
+      <div className="relative h-44 overflow-hidden bg-[#f5f5f7] flex-shrink-0">
         <ProjectImage
           src={imageUrl}
           alt={`Screenshot of ${project.name}`}
           projectName={project.name}
           topics={project.topics}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a1e]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
       </div>
 
       {/* Content */}
       <div className="flex flex-col flex-1 p-6 gap-3">
         {/* Meta */}
         <div className="flex items-center justify-between gap-2">
-          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-500/10 text-violet-400 dark:text-violet-400 border border-violet-500/20 dark:border-violet-500/20 leading-none">
-            {dateLabel}
-          </span>
-          <div className="flex items-center gap-1.5">
-            {project.homepage && (
-              <a
-                href={project.homepage}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Live site for ${project.name}`}
-                className="p-1.5 rounded-lg text-[#64748B] hover:text-[#60A5FA] hover:bg-blue-500/8 transition-all duration-200"
-              >
-                <Icon icon="lucide:external-link" className="w-3.5 h-3.5" />
-              </a>
-            )}
-            <a
-              href={project.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.name} on GitHub`}
-              className="p-1.5 rounded-lg text-[#64748B] hover:text-[#F8FAFC] hover:bg-white/5 transition-all duration-200"
-            >
-              <Icon icon="lucide:github" className="w-3.5 h-3.5" />
-            </a>
-          </div>
+          <DatePill label={dateLabel} />
+          <CardActions project={project} />
         </div>
 
         {/* Title */}
-        <h3 className="text-xl font-bold font-display text-[#1e1b4b] dark:text-[#f1f5f9] leading-tight">
+        <h3 className="text-xl font-bold text-[#1d1d1f] leading-tight tracking-tight">
           <Link
             href={href}
             target="_blank"
-            className="hover:text-violet-600 dark:hover:text-violet-300 transition-colors duration-200 after:absolute after:inset-0 after:z-10"
+            className="hover:text-[#6d28d9] transition-colors duration-200 after:absolute after:inset-0 after:z-10 cursor-pointer"
           >
             {formatTechName(project.name)}
           </Link>
           <Icon
-            icon="heroicons:arrow-up-right-16-solid"
-            className="inline-block ml-1.5 text-violet-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            icon="lucide:arrow-up-right"
+            className="inline-block ml-1.5 text-[#6d28d9] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             width="16"
             height="16"
+            aria-hidden="true"
           />
         </h3>
 
         {/* Description */}
-        <p className="text-sm leading-relaxed text-[#475569] dark:text-[#64748B] line-clamp-3 flex-1">
+        <p className="text-body-sm leading-relaxed text-[#5f5f63] line-clamp-3 flex-1">
           {project.description}
         </p>
 
@@ -247,7 +247,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
           {visibleTopics.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 rounded-lg text-xs font-medium bg-violet-100 dark:bg-[#100d2a] border border-violet-200 dark:border-violet-900/30 text-violet-700 dark:text-violet-300"
+              className="px-2.5 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] border border-black/[0.06] text-[#3a3a3c]"
             >
               {formatTechName(tech)}
             </span>

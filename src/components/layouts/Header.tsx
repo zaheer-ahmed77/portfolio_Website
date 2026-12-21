@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Icon from "../ui/Icon";
 import User from "@/data/user.json";
 
@@ -16,58 +16,109 @@ const NAV_SECTIONS = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState("home");
+  const [progress, setProgress] = useState(0);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
+  /* Scroll state — throttled via rAF */
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 24);
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? Math.min(y / max, 1) : 0);
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* Scrollspy — highlight current section (nav-state-active) */
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    const sections = NAV_SECTIONS.map((s) =>
+      document.querySelector(s.href)
+    ).filter(Boolean) as Element[];
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActive(visible.target.id);
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0, 0.1, 0.25] }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  /* Mobile menu — lock scroll, Esc closes, focus management */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const opener = toggleRef.current;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+      opener?.focus();
     };
   }, [menuOpen]);
 
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
   return (
     <>
-      {/* ── Fixed navigation bar ── */}
+      {/* ── Floating glass capsule ── */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          scrolled ? "glass-nav py-3" : "bg-transparent py-5"
+        className={`fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-3 sm:pt-4 transition-[padding] duration-300 ${
+          scrolled ? "pb-3" : "pb-4"
         }`}
       >
         <nav
-          className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between"
+          className={`relative mx-auto flex items-center justify-between gap-3 rounded-[22px] transition-all duration-300 ${
+            scrolled
+              ? "glass-strong max-w-4xl px-3 py-2"
+              : "max-w-6xl px-3 sm:px-4 py-2.5"
+          }`}
           aria-label="Main navigation"
         >
-          {/* Logo / Brand */}
+          {/* Brand */}
           <a
             href="#home"
-            className="flex items-center gap-2.5 group focus-visible:outline-none"
+            className="flex items-center gap-2.5 rounded-full pl-1 pr-2 py-1 group focus-visible:outline-none"
             aria-label="Zaheer Ahmed — go to top"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-purple-700 flex items-center justify-center font-bold text-xs text-white font-display tracking-tight shadow-lg shadow-violet-600/25 group-hover:shadow-violet-600/40 transition-shadow duration-300 select-none">
+            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#6d28d9] to-[#4f46e5] flex items-center justify-center font-bold text-[11px] text-white tracking-tight shadow-[0_4px_12px_-2px_rgba(109,40,217,0.5)] group-hover:shadow-[0_6px_16px_-2px_rgba(109,40,217,0.6)] transition-shadow duration-300 select-none">
               ZA
-            </div>
-            <span className="hidden sm:block text-sm font-semibold text-[#1e1b4b] dark:text-[#f1f5f9] tracking-tight">
+            </span>
+            <span className="hidden sm:block text-sm font-semibold text-[#1d1d1f] tracking-tight">
               {User.name}
             </span>
           </a>
 
-          {/* Desktop links */}
-          <div className="hidden md:flex items-center gap-7" role="list">
+          {/* Desktop links — pill segmented control look */}
+          <div className="hidden md:flex items-center gap-0.5" role="list">
             {NAV_SECTIONS.map((section) => (
               <a
                 key={section.name}
                 href={section.href}
                 className="nav-link capitalize"
+                aria-current={active === section.name ? "true" : undefined}
                 role="listitem"
               >
                 {section.name}
@@ -75,23 +126,40 @@ export default function Header() {
             ))}
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Desktop CTA */}
+          <a
+            href="#contact"
+            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#1d1d1f] hover:bg-[#000] text-white text-[13px] font-semibold px-4 py-2 transition-all duration-200 hover:shadow-lg active:scale-[0.97] cursor-pointer"
+          >
+            <Icon icon="lucide:mail" className="w-3.5 h-3.5" aria-hidden="true" />
+            Hire me
+          </a>
+
+          {/* Mobile hamburger — 44px target */}
           <button
+            ref={toggleRef}
             aria-label={menuOpen ? "Close menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="md:hidden w-9 h-9 flex items-center justify-center text-[#94A3B8] dark:text-[#94A3B8] text-[#475569] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition-colors rounded-lg"
+            className="md:hidden w-11 h-11 -mr-1 flex items-center justify-center text-[#3a3a3c] hover:text-[#1d1d1f] transition-colors rounded-full hover:bg-black/5 active:scale-95 cursor-pointer"
           >
             <Icon
-              icon={menuOpen ? "charm:cross" : "charm:menu-hamburger"}
+              icon={menuOpen ? "lucide:x" : "lucide:menu"}
               className="w-5 h-5"
             />
           </button>
+
+          {/* Scroll progress */}
+          <span
+            className="nav-progress"
+            style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
+            aria-hidden="true"
+          />
         </nav>
       </header>
 
-      {/* ── Mobile full-screen overlay ── */}
+      {/* ── Mobile full-screen glass sheet ── */}
       {menuOpen && (
         <div
           id="mobile-menu"
@@ -101,16 +169,25 @@ export default function Header() {
           aria-label="Navigation menu"
         >
           {/* Backdrop */}
-          <div className="absolute inset-0 bg-[#050810]/97 dark:bg-[#050810]/97 bg-[#FAFAFA]/97 backdrop-blur-xl" />
+          <button
+            aria-label="Close navigation menu"
+            onClick={closeMenu}
+            className="absolute inset-0 w-full h-full bg-[#f5f5f7]/94 backdrop-blur-3xl cursor-default"
+            tabIndex={-1}
+          />
 
           {/* Menu content */}
-          <div className="relative h-full flex flex-col items-center justify-center gap-6 px-8">
+          <div className="relative h-full flex flex-col items-center justify-center gap-3 px-8">
             {NAV_SECTIONS.map((section, i) => (
               <a
                 key={section.name}
                 href={section.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-2xl font-semibold capitalize text-[#94A3B8] dark:text-[#94A3B8] text-[#475569] hover:text-[#6366F1] dark:hover:text-[#818CF8] transition-colors duration-200 animate-fade-in-up"
+                onClick={closeMenu}
+                className={`text-[1.75rem] font-semibold capitalize tracking-tight transition-colors duration-200 animate-fade-in-up py-2 ${
+                  active === section.name
+                    ? "text-[#6d28d9]"
+                    : "text-[#3a3a3c] hover:text-[#1d1d1f]"
+                }`}
                 style={{ animationDelay: `${i * 55}ms` }}
               >
                 {section.name}
@@ -119,14 +196,14 @@ export default function Header() {
 
             {/* Social links in menu */}
             <div
-              className="mt-6 flex items-center gap-4 animate-fade-in-up"
-              style={{ animationDelay: "360ms" }}
+              className="mt-8 flex items-center gap-3 animate-fade-in-up"
+              style={{ animationDelay: "380ms" }}
             >
               <a
                 href={User.social.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 text-[#64748B] hover:text-[#F8FAFC] transition-colors"
+                className="p-3 text-[#5f5f63] hover:text-[#1d1d1f] transition-colors min-w-11 min-h-11 flex items-center justify-center rounded-full hover:bg-black/5"
                 aria-label="GitHub profile"
               >
                 <Icon icon="lucide:github" className="w-5 h-5" />
@@ -135,20 +212,25 @@ export default function Header() {
                 href={User.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 text-[#64748B] hover:text-[#60A5FA] transition-colors"
+                className="p-3 text-[#5f5f63] hover:text-[#0a66c2] transition-colors min-w-11 min-h-11 flex items-center justify-center rounded-full hover:bg-black/5"
                 aria-label="LinkedIn profile"
               >
-                <Icon icon="meteor-icons:linkedin" className="w-5 h-5" />
+                <Icon icon="lucide:linkedin" className="w-5 h-5" />
               </a>
             </div>
 
-            {/* Divider label */}
-            <p
-              className="absolute bottom-10 text-xs text-[#334155] dark:text-[#334155] animate-fade-in-up"
-              style={{ animationDelay: "420ms" }}
+            {/* Close hint */}
+            <button
+              ref={closeRef}
+              onClick={closeMenu}
+              className="absolute bottom-12 text-sm text-[#86868b] hover:text-[#1d1d1f] transition-colors cursor-pointer"
             >
-              Press <kbd className="mx-1 px-1.5 py-0.5 rounded bg-white/5 text-[10px]">Esc</kbd> to close
-            </p>
+              Tap anywhere or press{" "}
+              <kbd className="mx-1 px-2 py-0.5 rounded-md bg-black/5 text-[11px] font-semibold">
+                Esc
+              </kbd>{" "}
+              to close
+            </button>
           </div>
         </div>
       )}
