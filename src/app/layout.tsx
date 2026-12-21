@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import User from "@/data/user.json";
+import FloatingDock from "@/components/layouts/FloatingDock";
+import Footer from "@/components/layouts/Footer";
 
 export const metadata: Metadata = {
   title: `${User.name} | ${User.title}`,
@@ -70,6 +72,8 @@ export default function RootLayout({
           Skip to main content
         </a>
         {children}
+        <Footer />
+        <FloatingDock />
       </body>
     </html>
   );
