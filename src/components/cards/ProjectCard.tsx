@@ -135,10 +135,10 @@ export default function ProjectCard({ project, featured = false }: Props) {
   if (featured) {
     /* ── Featured (full-width, 2-col on md+) ── */
     return (
-      <article className="group relative card-surface overflow-hidden rounded-[22px] hover:-translate-y-1">
-        <div className="grid grid-cols-1 md:grid-cols-2 min-h-[320px]">
+      <article className="group relative card-surface overflow-hidden featured-project-card">
+        <div className="grid grid-cols-1 md:grid-cols-2 min-h-[320px] featured-project-grid">
           {/* Image */}
-          <div className="relative h-56 md:h-auto overflow-hidden bg-[#f6f4ec]">
+          <div className="relative h-56 md:h-auto overflow-hidden bg-[#f6f4ec] featured-project-media">
             <ProjectImage
               src={imageUrl}
               alt={`Screenshot of ${project.name}`}
@@ -150,7 +150,7 @@ export default function ProjectCard({ project, featured = false }: Props) {
           </div>
 
           {/* Content */}
-          <div className="flex flex-col justify-center p-7 sm:p-10 gap-4">
+          <div className="flex flex-col justify-center p-7 sm:p-10 gap-4 featured-project-content">
             {/* Meta */}
             <div className="flex items-center justify-between gap-3">
               <DatePill label={dateLabel} />
