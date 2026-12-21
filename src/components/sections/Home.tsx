@@ -1,23 +1,9 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import User from "@/data/user.json";
-
-/* Reduced-motion media query as an external store (SSR-safe) */
-function subscribeReducedMotion(callback: () => void) {
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mq.addEventListener("change", callback);
-  return () => mq.removeEventListener("change", callback);
-}
-function getReducedMotionSnapshot() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-function getReducedMotionServerSnapshot() {
-  return false;
-}
 
 /* 3D scene — client-only, code-split out of the initial bundle */
 const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
@@ -25,83 +11,23 @@ const HeroScene = dynamic(() => import("@/components/three/HeroScene"), {
   loading: () => null,
 });
 
-const ROLES = [
-  "Full Stack Developer",
-  "Backend Engineer",
-  "AI Builder",
-  "System Architect",
-];
-
 const TECH_CHIPS = ["React", "Next.js", "Node.js", "TypeScript", "PostgreSQL", "AI/ML"];
 
 /* ── Main Hero Section ─────────────────────────────────────────────── */
 export default function Home() {
-  const reducedMotion = useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    getReducedMotionServerSnapshot
-  );
-  const [typedRole, setTypedRole] = useState("");
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  /* Static first role under reduced motion; typewriter otherwise */
-  const displayedRole = reducedMotion ? ROLES[0] : typedRole;
-
-  /* Typing effect — skipped entirely under reduced motion */
-  useEffect(() => {
-    if (reducedMotion) return;
-
-    const currentRole = ROLES[roleIndex];
-    if (!isDeleting && typedRole === currentRole) {
-      const t = setTimeout(() => setIsDeleting(true), 2400);
-      return () => clearTimeout(t);
-    }
-    if (isDeleting && typedRole === "") {
-      const t = setTimeout(() => {
-        setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % ROLES.length);
-      }, 80);
-      return () => clearTimeout(t);
-    }
-    const speed = isDeleting ? 42 : 72;
-    const t = setTimeout(() => {
-      setTypedRole(
-        isDeleting
-          ? typedRole.slice(0, -1)
-          : currentRole.slice(0, typedRole.length + 1)
-      );
-    }, speed);
-    return () => clearTimeout(t);
-  }, [typedRole, roleIndex, isDeleting, reducedMotion]);
+  const displayedRole = "Full-Stack & AI Software Engineer";
 
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] flex flex-col overflow-hidden bg-[#f6f4ec]"
+      className="relative min-h-[92svh] flex flex-col overflow-hidden bg-[#f6f4ec]"
     >
       {/* ── 3D Liquid Glass scene (decorative, aria-labelled) ── */}
       <HeroScene />
 
-      {/* Dot grid */}
-      <div
-        className="absolute inset-0 dot-grid opacity-70 z-0"
-        aria-hidden="true"
-      />
-
-      {/* Aurora washes — brand tint */}
-      <div
-        className="aurora top-[-12%] right-[-6%] w-[560px] h-[560px] bg-[#d6b68a]/45"
-        aria-hidden="true"
-      />
-      <div
-        className="aurora bottom-[-8%] left-[-6%] w-[420px] h-[420px] bg-[#cad9cf]/50"
-        aria-hidden="true"
-      />
-
       {/* Bottom fade into the next section */}
       <div
-        className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-[#ffffff] z-[1]"
+        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#f6f4ec] z-[1]"
         aria-hidden="true"
       />
 
@@ -113,14 +39,11 @@ export default function Home() {
       {/* ── Hero content ── */}
       <div className="relative z-10 flex-1 flex items-center">
         <div className="max-w-7xl mx-auto w-full px-6 md:px-10 pt-32 pb-16">
-          <div className="max-w-[600px]">
+          <div className="hero-copy max-w-[600px]">
             {/* Availability badge — iOS status pill */}
             <div className="animate-fade-in-up delay-75">
-              <span className="inline-flex items-center gap-2.5 rounded-full bg-white/80 backdrop-blur-xl border border-black/[0.06] pl-3 pr-4 py-1.5 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.08)] text-[13px] font-medium text-[#3a3a3c]">
-                <span
-                  className="w-2 h-2 rounded-full bg-[#22c55e] animate-[pulseDot_2s_ease-in-out_infinite]"
-                  aria-hidden="true"
-                />
+              <span className="inline-flex items-center gap-2.5 rounded-full bg-white/80 border border-black/[0.08] px-3.5 py-2 text-[13px] font-medium text-[#3a3a3c]">
+                <span className="w-2 h-2 rounded-full bg-[#174a3b]" aria-hidden="true" />
                 Open to opportunities
               </span>
             </div>
@@ -144,10 +67,6 @@ export default function Home() {
               >
                 {displayedRole}
               </span>
-              <span
-                className="inline-block w-[2px] h-[1.05em] ml-[3px] bg-[#174a3b] animate-blink rounded-[1px] flex-shrink-0"
-                aria-hidden="true"
-              />
             </div>
 
             {/* Description */}
@@ -171,7 +90,7 @@ export default function Home() {
 
             {/* CTA buttons */}
             <div className="mt-8 flex flex-wrap items-center gap-3 animate-fade-in-up delay-500">
-              <a href="/contact" className="btn-primary">
+              <a href="#contact" className="btn-primary">
                 <Icon icon="lucide:mail" className="w-4 h-4" aria-hidden="true" />
                 Get in Touch
               </a>
@@ -231,7 +150,7 @@ export default function Home() {
       {/* Scroll indicator */}
       <div className="relative z-10 flex justify-center pb-8 animate-fade-in-up delay-700">
         <a
-          href="/work"
+          href="#projects"
           aria-label="Explore selected work"
           className="flex flex-col items-center gap-1.5 text-[#86868b] hover:text-[#174a3b] transition-colors duration-200 group"
         >
