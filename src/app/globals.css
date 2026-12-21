@@ -864,3 +864,29 @@ body { padding-bottom: 6.25rem; }
 @media (max-width: 767px) {
   .hero-portrait { display: block; top: auto; bottom: 0; right: -4%; width: 64vw; height: 43%; opacity: .2; }
 }
+
+/* Calm, airy one-page reading rhythm. */
+html { scroll-padding-top: 1.5rem; }
+body { padding-bottom: 6rem; background: #f6f4ec; }
+#home, #projects, #about, #skills, #achievements, #contact { scroll-margin-top: 1rem; }
+#projects, #skills { background-color: #f6f4ec !important; }
+#about, #achievements { background-color: #fffef9 !important; }
+#contact { background-color: #f1efe6 !important; }
+#projects, #about, #skills, #achievements, #contact { padding-block: clamp(5rem, 9vw, 8rem); }
+.hero-computer-scene {
+  width: 48%; opacity: .12; mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 100%);
+}
+.hero-portrait { filter: drop-shadow(0 12px 24px rgba(25,35,31,.08)); }
+.hero-copy { max-width: 560px; }
+.text-display { line-height: 1.08; letter-spacing: -.035em; }
+.text-body, .text-body-sm { line-height: 1.8; }
+.section-label { margin-bottom: 1.25rem; }
+#projects .max-w-7xl, #about .max-w-7xl, #skills .max-w-7xl,
+#achievements .max-w-7xl, #contact .max-w-7xl { max-width: 70rem; }
+.site-footer { background: #f6f4ec; }
+@media (max-width: 767px) {
+  body { padding-bottom: 5.5rem; }
+  .hero-computer-scene { width: 100%; opacity: .06; mask-image: linear-gradient(180deg, transparent, #000 30%, #000); }
+  .hero-portrait { opacity: .28; width: 70vw; height: 40%; right: -5%; }
+  #projects, #about, #skills, #achievements, #contact { padding-block: 4.5rem; }
+}
