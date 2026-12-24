@@ -57,6 +57,7 @@ export const metadata: Metadata = {
       "Full-Stack & AI Software Engineer building modern, scalable web applications and AI-powered systems.",
   },
   robots: { index: true, follow: true },
+  verification: { google: "vUIqGf6mB00I7CNsfFRaZHe_LU4BRKJZh7IXNZxFHds" },
   icons: { shortcut: "/favicon.svg", icon: "/favicon.svg" },
 };
 

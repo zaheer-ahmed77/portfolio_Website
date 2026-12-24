@@ -4,6 +4,7 @@ import Projects from "@/components/Projects";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Credentials from "@/components/Credentials";
+import Writing from "@/components/Writing";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -17,6 +18,7 @@ export default function Page() {
         <About />
         <Skills />
         <Credentials />
+        <Writing />
         <Contact />
       </main>
       <Footer />

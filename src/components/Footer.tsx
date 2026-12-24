@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PROFILE } from "@/data/content";
 import PkClock from "./PkClock";
 import { ArrowUpIcon } from "./Icons";
@@ -18,9 +19,9 @@ export default function Footer() {
         </div>
         <div className="footer-row">
           <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
-          <a href="#home" className="to-top" aria-label="Back to top">
+          <Link href="/" className="to-top" aria-label="Back to top">
             Top <ArrowUpIcon size={15} />
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

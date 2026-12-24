@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { NAV_LINKS } from "@/data/content";
 import PkClock from "./PkClock";
 import { MenuIcon, CloseIcon } from "./Icons";
 
 export default function Nav() {
+  const pathname = usePathname();
+  const onBlog = pathname?.startsWith("/blog") ?? false;
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -61,21 +65,28 @@ export default function Nav() {
     <header className={`topbar${scrolled ? " is-scrolled" : ""}`}>
       <div ref={progressRef} className="top-progress" aria-hidden="true" />
       <div className="topbar-inner wrap-wide">
-        <a href="#home" className="wordmark" aria-label="Zaheer Ahmed — home">
+        <Link href="/" className="wordmark" aria-label="Zaheer Ahmed — home">
           ZAHEER<span className="wordmark-dot">.</span>AHMED<sup>®</sup>
-        </a>
+        </Link>
 
         <nav className="top-links" aria-label="Primary">
           {NAV_LINKS.map((l) => (
             <a
               key={l.id}
-              href={`#${l.id}`}
-              className={`top-link${active === l.id ? " is-active" : ""}`}
+              href={`/#${l.id}`}
+              className={`top-link${!onBlog && active === l.id ? " is-active" : ""}`}
               aria-current={active === l.id ? "location" : undefined}
             >
               <span className="top-link-num">{l.num}</span> {l.label}
             </a>
           ))}
+          <Link
+            href="/blog"
+            className={`top-link${onBlog ? " is-active" : ""}`}
+            aria-current={onBlog ? "page" : undefined}
+          >
+            <span className="top-link-num">06</span> Blog
+          </Link>
         </nav>
 
         <div className="top-right">
@@ -98,14 +109,22 @@ export default function Nav() {
           {NAV_LINKS.map((l) => (
             <a
               key={l.id}
-              href={`#${l.id}`}
+              href={`/#${l.id}`}
               onClick={() => setOpen(false)}
-              className={`top-mobile-link${active === l.id ? " is-active" : ""}`}
+              className={`top-mobile-link${!onBlog && active === l.id ? " is-active" : ""}`}
               aria-current={active === l.id ? "location" : undefined}
             >
               <span className="top-link-num">{l.num}</span> {l.label}
             </a>
           ))}
+          <Link
+            href="/blog"
+            onClick={() => setOpen(false)}
+            className={`top-mobile-link${onBlog ? " is-active" : ""}`}
+            aria-current={onBlog ? "page" : undefined}
+          >
+            <span className="top-link-num">06</span> Blog
+          </Link>
         </nav>
       )}
     </header>
