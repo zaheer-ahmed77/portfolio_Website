@@ -1,21 +1,22 @@
-import { About, Achievements, Contact, Projects, Skills, Footer } from "@/components";
-import Home from "@/components/sections/Home";
-import SectionDivider from "@/components/ui/SectionDivider";
+import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
+import Projects from "@/components/Projects";
+import About from "@/components/About";
+import Skills from "@/components/Skills";
+import Credentials from "@/components/Credentials";
+import Contact from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 export default function Page() {
   return (
     <>
       <main id="main">
-        <Home />
-        <SectionDivider />
+        <Hero />
+        <Marquee />
         <Projects />
-        <SectionDivider />
         <About />
-        <SectionDivider />
         <Skills />
-        <SectionDivider />
-        <Achievements />
-        <SectionDivider />
+        <Credentials />
         <Contact />
       </main>
       <Footer />

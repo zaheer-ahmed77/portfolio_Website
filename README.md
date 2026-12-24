@@ -1,77 +1,67 @@
-# Zaheer Ahmed — Personal Portfolio
+# Zaheer Ahmed — Portfolio (v2)
 
-Personal portfolio website of **Zaheer Ahmed** — Full-Stack & AI Software Engineer.
+Personal portfolio of **Zaheer Ahmed**, Full-Stack & AI Software Engineer,
+live at [www.zaheer.tech](https://www.zaheer.tech) (the apex domain redirects
+to `www`).
 
-The site is a single-page portfolio redesigned around an **iOS 27 "Liquid Glass"** visual
-language: one refined light theme, frosted glass surfaces, consistent corner radii,
-hairline borders, SF-style typography, and calm spring-like motion — with a **three.js**
-glass scene animating the hero.
+Editorial engineering-index design: warm paper `#f4f1ea`, ink `#16130f`,
+signal orange `#ff4d00`. Type: **Archivo** (display), **Instrument Serif**
+(italic accents), **JetBrains Mono** (data labels). No gradients-as-decoration,
+no glass blobs, no emoji icons — every icon is inline SVG.
 
-## ✨ Features
+## What's on the page
 
-- **iOS 27 Liquid Glass UI (light theme):** floating glass navigation capsule with
-  scroll-spy active states and a scroll-progress line, frosted cards, pill buttons,
-  grouped-list contact panel, and consistent elevation/radius tokens.
-- **three.js hero scene:** refractive glass pebbles with mouse parallax that render a
-  static frame under `prefers-reduced-motion` and pause offscreen/hidden tabs.
-- **Preserved original work:** terminal hero visual, orbital profile, skill marquees,
-  project showcase with GitHub sync, achievements timeline, and Resend contact form.
-- **CV-fresh content:** skills, certifications, hackathon wins, leadership roles, and
-  project copy synced from the latest CV.
-- **Accessible & performant:** skip link, visible focus states, labelled form fields with
-  inline errors, 44px touch targets, `prefers-reduced-motion` support, code-split 3D
-  bundle, and responsive layouts from 375px up.
+- Hero with availability line, portrait plate, stats, and **Download CV**
+  (`public/pdf/resume.pdf`)
+- Selected work — expandable index rows (Zaheer's AI, Medinsight, NeuroMed)
+  with real screenshots, periods, tags, and live/source links
+- Profile, a 31-tool stack index across five groups, and a filterable record
+  of 14 education / award / certification / leadership entries
+- Dark contact section with copy-email and a Resend-backed form
 
-## 🛠️ Tech Stack
+All content lives in [`src/data/content.ts`](src/data/content.ts) — edit there
+and every section updates.
 
-- **Framework:** Next.js 16 (App Router, Turbopack) + React 19
-- **Styling:** Tailwind CSS 4 with a custom design-token layer (`src/app/globals.css`)
-- **3D:** three.js (hero scene, dynamically imported)
-- **Language:** TypeScript
-- **Email:** Resend API
-- **Icons:** Iconify (Lucide for UI, brand logos for tech)
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
+## Run it
 
 ```bash
-git clone https://github.com/zaheer-ahmed77/portfolio_Website.git
-cd portfolio_Website
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm build && pnpm start
+pnpm lint
+pnpm typecheck
 ```
 
-### 2. Install dependencies
+Requires Node `>=20.9`. The package manager is pinned to `pnpm@10.28.0`.
 
-```bash
-npm install
-```
+## Contact form
 
-### 3. Setup environment variables
+Uses Resend. Copy `.env.example` to `.env.local` and set:
 
-Create a `.env.local` file in the root directory with your Resend credentials:
-
-```env
-RESEND_EMAIL_API_KEY="your_resend_api_key"
+```text
+RESEND_EMAIL_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
 SENDER_EMAIL="onboarding@resend.dev"
 RECEIVING_EMAIL="your_email@example.com"
 ```
 
-### 4. Run the development server
+On Vercel these are already set for Production and Preview. The API route
+validates and length-caps every field, drops honeypot submissions, rate-limits
+bursts, and — in production — answers honestly instead of faking success if
+the env vars are ever missing. Demo mode only appears in local development.
 
-```bash
-npm run dev
-```
+## Deployment
 
-Open [http://localhost:3000](http://localhost:3000).
+Pushing to `main` deploys to production on Vercel (project
+`portfolio-website-grvp`), which serves `www.zaheer.tech`.
 
-### Design system
+## Notes
 
-Design decisions are documented in
-[`design-system/zaheer-ahmed-portfolio/MASTER.md`](design-system/zaheer-ahmed-portfolio/MASTER.md)
-(generated with the ui-ux-pro-max skill).
-
-## 📬 Contact
-
-- **Email:** za5528788@gmail.com
-- **LinkedIn:** [zaheer-ahmed77](https://linkedin.com/in/zaheer-ahmed77/)
-- **GitHub:** [@zaheer-ahmed77](https://github.com/zaheer-ahmed77)
+- Canonical URL is `https://www.zaheer.tech`; `public/robots.txt` and
+  `public/sitemap.xml` point there, and the layout emits Person / WebSite /
+  ProfilePage structured data plus a generated 1200×630 social card.
+- The previous (v1) component tree under `src/components/{cards,layouts,
+  sections,three,ui}`, its data files, and `design-system/` are retired.
+  They are excluded in `tsconfig.json` / `eslint.config.mjs` until deleted
+  from the repo; nothing imports them.
+- `public/img/homeBg.webp` and `public/svg/code.svg` are v1 assets kept only
+  until the same cleanup.

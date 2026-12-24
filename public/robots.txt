@@ -1,5 +1,5 @@
 User-Agent: *
 Allow: /
-Disallow: /private/
+Disallow: /api/
 
-Sitemap: https://zaheer.tech/sitemap.xml
+Sitemap: https://www.zaheer.tech/sitemap.xml
