@@ -37,16 +37,6 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "src/components/cards",
-    "src/components/layouts",
-    "src/components/sections",
-    "src/components/three",
-    "src/components/ui",
-    "src/components/index.ts",
-    "src/data/skills.ts",
-    "src/data/tech_mapping.ts",
-    "src/lib/templete.ts",
-    "design-system"
+    "node_modules"
   ]
 }

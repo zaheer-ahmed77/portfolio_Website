@@ -32,14 +32,11 @@ export default function Hero() {
               <span className="hero-line-mask">
                 <span className="hero-line" style={{ animationDelay: "120ms" }}>
                   ZAHEER
-                  <Image
-                    className="hero-chip-img"
-                    src="/img/me.webp"
-                    alt=""
-                    width={232}
-                    height={140}
-                    sizes="180px"
-                  />
+                  <span className="hero-chip" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round">
+                      <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" />
+                    </svg>
+                  </span>
                 </span>
               </span>
               <span className="hero-line-mask">
