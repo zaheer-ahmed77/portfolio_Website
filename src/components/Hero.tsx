@@ -61,6 +61,25 @@ export default function Hero() {
                 Get in touch <ArrowUpRightIcon size={17} />
               </a>
             </div>
+
+            <dl className="hero-facts hero-fade" style={{ animationDelay: "680ms" }}>
+              <div>
+                <dt>Focus</dt>
+                <dd>Multi-model AI agents · Explainable ML</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>Next.js · Hono · PyTorch · PostgreSQL</dd>
+              </div>
+              <div>
+                <dt>Open to</dt>
+                <dd>Remote roles · Freelance builds</dd>
+              </div>
+              <div>
+                <dt>Base</dt>
+                <dd>Hyderabad, PK — UTC+5</dd>
+              </div>
+            </dl>
           </div>
 
           {/* portrait plate */}
