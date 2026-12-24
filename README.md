@@ -59,9 +59,5 @@ Pushing to `main` deploys to production on Vercel (project
 - Canonical URL is `https://www.zaheer.tech`; `public/robots.txt` and
   `public/sitemap.xml` point there, and the layout emits Person / WebSite /
   ProfilePage structured data plus a generated 1200×630 social card.
-- The previous (v1) component tree under `src/components/{cards,layouts,
-  sections,three,ui}`, its data files, and `design-system/` are retired.
-  They are excluded in `tsconfig.json` / `eslint.config.mjs` until deleted
-  from the repo; nothing imports them.
-- `public/img/homeBg.webp` and `public/svg/code.svg` are v1 assets kept only
-  until the same cleanup.
+- The NeuroMed project screenshot loads from the NeuroMed GitHub repo
+  (`raw.githubusercontent.com`), as it did before the v2 redesign.
