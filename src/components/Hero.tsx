@@ -80,6 +80,15 @@ export default function Hero() {
                 <dd>Hyderabad, PK — UTC+5</dd>
               </div>
             </dl>
+
+          <dl className="hero-stats hero-fade" style={{ animationDelay: "700ms" }}>
+            {STATS.map((s) => (
+              <div className="hero-stat" key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
           </div>
 
           {/* portrait plate */}
@@ -104,15 +113,6 @@ export default function Hero() {
           </figure>
         </div>
 
-        {/* stats strip */}
-        <dl className="hero-stats hero-fade" style={{ animationDelay: "700ms" }}>
-          {STATS.map((s) => (
-            <div className="hero-stat" key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
 
         <HeroCoords />
         <p className="hero-scroll" aria-hidden="true">
